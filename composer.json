@@ -27,8 +27,8 @@
         "marcocesarato/php-conventional-changelog": "~1.0"
     },
     "scripts": {
-        "changelog": "conventional-changelog",
+        "changelog": "conventional-changelog --no-empty-releases",
         "changelog-rewrite": "conventional-changelog --history",
-        "release": "conventional-changelog --commit --no-change-without-commits"
+        "release": "conventional-changelog --commit --no-empty-releases"
     }
 }
