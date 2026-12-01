@@ -3,7 +3,7 @@ Snowrunner save manipulation and mods deployment tool
 
 ## Env
 * PHP 8.5
-* Symfony 8
+* Symfony 8.2
 * Windows 7+
 * WinRAR (for mods deployment)
 

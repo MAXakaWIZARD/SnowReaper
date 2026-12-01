@@ -18,13 +18,13 @@
     },
     "require": {
         "php": "^8.5",
-        "symfony/console": "~8.1",
-        "symfony/dotenv": "~8.1",
-        "symfony/finder": "~8.1",
-        "symfony/process": "~8.1"
+        "symfony/console": "~8.2",
+        "symfony/dotenv": "~8.2",
+        "symfony/finder": "~8.2",
+        "symfony/process": "~8.2"
     },
     "require-dev": {
-        "marcocesarato/php-conventional-changelog": "~1.0"
+        "marcocesarato/php-conventional-changelog": "dev-main"
     },
     "scripts": {
         "changelog": "conventional-changelog --no-empty-releases",
