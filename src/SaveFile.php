@@ -143,10 +143,22 @@ class SaveFile
     
     public function write(): void
     {
+        // SnowRunner serializes 32-bit floats as 17-digit IEEE 754 doubles (e.g. 0.53000003099441528).
+        // This exceeds PHP's default serialize_precision limit
+        // Which results in rounding like "wheelsScale": 0.53000003099441528 => "wheelsScale": 0.5300000309944153 
+        // Setting serialize_precision to 17 prevents PHP from rounding them to 16 digits
+        // Set it to 17 AND save the old value (e.g., "-1") into $prevPrecision
+        $prevPrecision = ini_set('serialize_precision', 17);
+
         $encodedData = json_encode(
             value: $this->rawData, 
-            flags: JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT,
+            flags: JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_PRESERVE_ZERO_FRACTION,
         );
+        
+        // Restore the old value (check !== false just in case ini_set was disabled)
+        if ($prevPrecision !== false) {
+            ini_set('serialize_precision', $prevPrecision);
+        }
         
         file_put_contents($this->filePath, $encodedData . chr(0x00) . chr(0x0a));
     }
