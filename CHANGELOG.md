@@ -4,6 +4,15 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.3.1](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.3.0...v0.3.1) (2026-12-02)
+
+### Bug Fixes
+
+* Fix save:garage-auto-repair command - also change repair points cost factor ([f8beae](https://github.com/MAXakaWIZARD/SnowReaper/commit/f8beaeb44cd3a3340d2f25251a695df83c50ad80))
+
+
+---
+
 ## [0.3.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.2.2...v0.3.0) (2026-12-02)
 
 ### Features
