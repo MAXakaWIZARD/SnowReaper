@@ -4,6 +4,15 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.2.2](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.2.1...v0.2.2) (2026-12-02)
+
+### Bug Fixes
+
+* Fix unnecessary float to int coversions on save, as well as 16 digit float rounding issue to keep diffs extremely clean ([e96e0d](https://github.com/MAXakaWIZARD/SnowReaper/commit/e96e0d1a2ce4b141067ccef535bb987f62684790))
+
+
+---
+
 ## [0.2.1](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.2.0...v0.2.1) (2026-11-23)
 
 ### Bug Fixes
