@@ -71,7 +71,7 @@ class SaveInfo extends SaveManipulationCommand
         $table->addRow(new TableSeparator());
         
         $table->addRow(['Garage fuel available', $diffSettings->isGarageRefuelAvailable ? 'yes' : 'no']);
-        $table->addRow(['Fuel price factor', $diffSettings->fuelPriceFactor]);
+        $table->addRow(['Fuel price factor', $saveFile->getFuelPriceFactorDescription()]);
         
         $table->addRow(new TableSeparator());
         

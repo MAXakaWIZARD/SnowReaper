@@ -13,6 +13,7 @@ class SaveFile
     protected const DIFFICULTY_PLUS = 2;
     
     protected const FUEL_PRICE_FACTOR_FREE = 0;
+    protected const FUEL_PRICE_FACTOR_1 = 1;
     protected const FUEL_PRICE_FACTOR_UNAVAILABLE = -1;
     
     protected const DIFFICULTY_MAP = [
@@ -166,6 +167,42 @@ class SaveFile
         $settings->garageRepairePriceFactor = $enabled ? 0 : 1;
         
         $this->setDifficultySettings($settings);
+    }
+    
+    public function setGasStationRefueling(bool $enabled): void
+    {
+        $this->setFuelPriceFactor($enabled ? self::FUEL_PRICE_FACTOR_1 : self::FUEL_PRICE_FACTOR_UNAVAILABLE);
+    }
+    
+    public function setGasStationFreeRefueling(): void
+    {
+        $this->setFuelPriceFactor(self::FUEL_PRICE_FACTOR_FREE);
+    }
+    
+    public function setFuelPriceFactor(int $value): void
+    {
+        $settings = $this->getDifficultySettings();
+        $settings->fuelPriceFactor = $value;
+        
+        $this->setDifficultySettings($settings);
+    }
+    
+    public function getFuelPriceFactorDescription(): string
+    {
+        $diffSettings = $this->getDifficultySettings();
+        
+        $description = (string) $diffSettings->fuelPriceFactor;
+        
+        switch ($diffSettings->fuelPriceFactor) {
+            case self::FUEL_PRICE_FACTOR_FREE:
+                $description .= ' (free)';
+                break;
+            case self::FUEL_PRICE_FACTOR_UNAVAILABLE:
+                $description .= ' (unavailable)';
+                break;
+        }
+        
+        return $description;
     }
     
     public function write(): void

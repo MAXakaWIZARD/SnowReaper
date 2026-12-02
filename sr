@@ -9,6 +9,9 @@ use App\Command\SaveGarageAutoRefuelOn;
 use App\Command\SaveGarageAutoRefuelOff;
 use App\Command\SaveGarageAutoRepairOff;
 use App\Command\SaveGarageAutoRepairOn;
+use App\Command\SaveGasStationsRefuelFree;
+use App\Command\SaveGasStationsRefuelOff;
+use App\Command\SaveGasStationsRefuelOn;
 use App\Command\SaveHardOff;
 use App\Command\SaveHardOn;
 use App\Command\SaveInfo;
@@ -45,6 +48,9 @@ $app->addCommands([
     new SaveGarageAutoRefuelOff('save:garage-auto-refuel:off'),
     new SaveGarageAutoRepairOn('save:garage-auto-repair:on'),
     new SaveGarageAutoRepairOff('save:garage-auto-repair:off'),
+    new SaveGasStationsRefuelOn('save:gas-stations-refuel:on'),
+    new SaveGasStationsRefuelFree('save:gas-stations-refuel:free'),
+    new SaveGasStationsRefuelOff('save:gas-stations-refuel:off'),
     new ModsDeploy('mods:deploy'),
     new ModsList('mods:list'),
 ]);

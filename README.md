@@ -6,6 +6,7 @@ Snowrunner save manipulation and mods deployment tool
 * add money
 * enable/disable hard mode
 * enable/disable garage auto refueling and repairs
+* enable/disable refueling at gas stations
 * custom mods listing/deployment
 
 ## Env
@@ -98,6 +99,20 @@ sr save:garage-auto-repair:on
 ### Disable
 ```bash
 sr save:garage-auto-repair:off
+```
+
+## Gas stations refueling
+### Enable (1x factor)
+```bash
+sr save:gas-stations-refuel:on
+```
+### Enable (free)
+```bash
+sr save:gas-stations-refuel:free
+```
+### Disable
+```bash
+sr save:gas-stations-refuel:off
 ```
 
 ## Tests
