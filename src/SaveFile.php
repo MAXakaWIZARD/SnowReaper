@@ -12,6 +12,9 @@ class SaveFile
     protected const DIFFICULTY_HARD = 1;
     protected const DIFFICULTY_PLUS = 2;
     
+    protected const FUEL_PRICE_FACTOR_FREE = 0;
+    protected const FUEL_PRICE_FACTOR_UNAVAILABLE = -1;
+    
     protected const DIFFICULTY_MAP = [
         self::DIFFICULTY_NORMAL => 'Normal',
         self::DIFFICULTY_HARD => 'Hard',
@@ -119,6 +122,14 @@ class SaveFile
         return $this->getData()->gameDifficultySettings;
     }
     
+    protected function setDifficultySettings(object $settings): void
+    {
+        $data = $this->getData();
+        $data->gameDifficultySettings = $settings;
+        
+        $this->setData($data);
+    }
+    
     public function addMoney(int $amount): void
     {
         $profileData = $this->getProfileData();
@@ -139,6 +150,22 @@ class SaveFile
         }
         
         $this->setData($data);
+    }
+    
+    public function setGarageAutoRefueling(bool $enabled): void
+    {
+        $settings = $this->getDifficultySettings();
+        $settings->isGarageRefuelAvailable = $enabled;
+        
+        $this->setDifficultySettings($settings);
+    }
+    
+    public function setGarageAutoRepair(bool $enabled): void
+    {
+        $settings = $this->getDifficultySettings();
+        $settings->garageRepairePriceFactor = $enabled ? 0 : 1;
+        
+        $this->setDifficultySettings($settings);
     }
     
     public function write(): void

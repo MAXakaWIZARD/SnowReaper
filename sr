@@ -5,6 +5,10 @@ declare(strict_types = 1);
 use App\Command\ModsDeploy;
 use App\Command\ModsList;
 use App\Command\SaveAddMoney;
+use App\Command\SaveGarageAutoRefuelOn;
+use App\Command\SaveGarageAutoRefuelOff;
+use App\Command\SaveGarageAutoRepairOff;
+use App\Command\SaveGarageAutoRepairOn;
 use App\Command\SaveHardOff;
 use App\Command\SaveHardOn;
 use App\Command\SaveInfo;
@@ -37,6 +41,10 @@ $app->addCommands([
     new SaveInfo('save:info'),
     new SaveHardOn('save:hard:on'),
     new SaveHardOff('save:hard:off'),
+    new SaveGarageAutoRefuelOn('save:garage-auto-refuel:on'),
+    new SaveGarageAutoRefuelOff('save:garage-auto-refuel:off'),
+    new SaveGarageAutoRepairOn('save:garage-auto-repair:on'),
+    new SaveGarageAutoRepairOff('save:garage-auto-repair:off'),
     new ModsDeploy('mods:deploy'),
     new ModsList('mods:list'),
 ]);

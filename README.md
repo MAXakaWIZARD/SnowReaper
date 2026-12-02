@@ -1,6 +1,13 @@
 # SnowReaper
 Snowrunner save manipulation and mods deployment tool
 
+## Features
+* save info
+* add money
+* enable/disable hard mode
+* enable/disable garage auto refueling and repairs
+* custom mods listing/deployment
+
 ## Env
 * PHP 8.5
 * Symfony 8.2
@@ -71,6 +78,26 @@ sr save:hard:on
 ### Disable
 ```bash
 sr save:hard:off
+```
+
+## Garage auto refueling
+### Enable
+```bash
+sr save:garage-auto-refuel:on
+```
+### Disable
+```bash
+sr save:garage-auto-refuel:off
+```
+
+## Garage auto repair
+### Enable
+```bash
+sr save:garage-auto-repair:on
+```
+### Disable
+```bash
+sr save:garage-auto-repair:off
 ```
 
 ## Tests
