@@ -4,6 +4,17 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.3.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.2.2...v0.3.0) (2026-12-02)
+
+### Features
+
+* Add garage auto refueling and repairs control commands ([b854ea](https://github.com/MAXakaWIZARD/SnowReaper/commit/b854eaf787365d8edfe469e59167d99dd50865dd))
+* Add gas stations refueling control commands ([050b94](https://github.com/MAXakaWIZARD/SnowReaper/commit/050b942939cd5293e3bed39d9168ec9ebbcef0e4))
+* Refactor commands ([3d6b24](https://github.com/MAXakaWIZARD/SnowReaper/commit/3d6b24f1a848e3293c25e9d6548f41a6ebc56c02))
+
+
+---
+
 ## [0.2.2](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.2.1...v0.2.2) (2026-12-02)
 
 ### Bug Fixes
