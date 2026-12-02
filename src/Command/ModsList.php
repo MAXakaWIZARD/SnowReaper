@@ -3,23 +3,20 @@ declare(strict_types = 1);
 
 namespace App\Command;
 
+use Symfony\Component\Console\Helper\Table;
+use Symfony\Component\Console\Helper\TableStyle;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Console\Helper\Table;
-use Symfony\Component\Console\Helper\TableSeparator;
-use Symfony\Component\Console\Helper\TableStyle;
 
 class ModsList extends ModsManipulationCommand
 {
-    protected function configure(): void
-    {
-        parent::configure();
-        $this->setDescription('List mods');
-    }
-
+    protected string $description = 'List mods';
+    
     public function execute(InputInterface $input, OutputInterface $output): int
     {
         parent::execute($input, $output);
+        
+        $this->io->title('Mods list');
         
         $table = new Table($output);
 

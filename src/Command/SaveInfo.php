@@ -21,10 +21,15 @@ class SaveInfo extends SaveManipulationCommand
     {
         parent::execute($input, $output);
 
-        $saveFile = $this->loadSaveFile($input);
-        if (!$saveFile) {
+        $this->loadSaveFile($input);
+        if (!$this->saveFile) {
             return self::FAILURE;
         }
+        
+        $this->io->title(sprintf(
+            'Save info on slot %d:',
+            $this->saveFile->slot,
+        ));
         
         $table = new Table($output);
 
@@ -32,19 +37,19 @@ class SaveInfo extends SaveManipulationCommand
         $sizeStyle->setPadType(STR_PAD_RIGHT);
         $table->setColumnStyle(1, $sizeStyle);
         
-        $table->addRow(['Slot', $saveFile->slot]);
+        $table->addRow(['Slot', $this->saveFile->slot]);
         $table->addRow(['Dir', $_SERVER['SAVES_DIR']]);
-        $table->addRow(['File', $saveFile->fileName]);
+        $table->addRow(['File', $this->saveFile->fileName]);
         
         $table->addRow(new TableSeparator());
         
-        $table->addRow(['Hard mode', (int) $saveFile->isHardMode()]);
-        $table->addRow(['Difficulty', $saveFile->getDifficultyName()]);
-        $table->addRow(['Money', number_format(num: $saveFile->getMoney(), thousands_separator: ' ')]);
+        $table->addRow(['Hard mode', (int) $this->saveFile->isHardMode()]);
+        $table->addRow(['Difficulty', $this->saveFile->getDifficultyName()]);
+        $table->addRow(['Money', number_format(num: $this->saveFile->getMoney(), thousands_separator: ' ')]);
         
         $table->addRow(new TableSeparator());
         
-        $diffSettings = $saveFile->getDifficultySettings();
+        $diffSettings = $this->saveFile->getDifficultySettings();
         $table->addRow(['Deploy price', json_encode($diffSettings->deployPrice)]);
         
         $table->addRow(new TableSeparator());
@@ -71,7 +76,7 @@ class SaveInfo extends SaveManipulationCommand
         $table->addRow(new TableSeparator());
         
         $table->addRow(['Garage fuel available', $diffSettings->isGarageRefuelAvailable ? 'yes' : 'no']);
-        $table->addRow(['Fuel price factor', $saveFile->getFuelPriceFactorDescription()]);
+        $table->addRow(['Fuel price factor', $this->saveFile->getFuelPriceFactorDescription()]);
         
         $table->addRow(new TableSeparator());
         

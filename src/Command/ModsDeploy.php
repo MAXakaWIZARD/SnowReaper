@@ -12,10 +12,11 @@ use Symfony\Component\Process\Process;
 
 class ModsDeploy extends ModsManipulationCommand
 {
+    protected string $description = 'Deploy mods';
+    
     protected function configure(): void
     {
         parent::configure();
-        $this->setDescription('Deploy mods');
 
         $this->addArgument(
             name: 'filter',

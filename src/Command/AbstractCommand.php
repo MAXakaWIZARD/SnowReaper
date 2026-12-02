@@ -12,9 +12,20 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 abstract class AbstractCommand extends Command
 {
+    protected string $description = '';
+    
     protected SymfonyStyle $io;
     protected InputInterface $input;
     protected OutputInterface $output;
+    
+    protected function configure(): void
+    {
+        parent::configure();
+        
+        if ($this->description) {
+            $this->setDescription($this->description);
+        }
+    }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {

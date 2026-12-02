@@ -9,8 +9,11 @@ use Symfony\Component\Console\Input\InputOption;
 
 abstract class SaveManipulationCommand extends AbstractCommand
 {
+    protected ?SaveFile $saveFile = null;
+    
     protected function configure(): void
     {
+        parent::configure();
         $this->addOption(
             name: 'slot',
             shortcut: 's',
@@ -20,16 +23,14 @@ abstract class SaveManipulationCommand extends AbstractCommand
         );
     }
     
-    protected function loadSaveFile(InputInterface $input): ?SaveFile
+    protected function loadSaveFile(InputInterface $input): void
     {
         $slot = (int) $input->getOption('slot');
         
         try {
-            return new SaveFile($_SERVER['SAVES_DIR'], $slot);
+            $this->saveFile = new SaveFile($_SERVER['SAVES_DIR'], $slot);
         } catch (\Exception $e) {
             $this->io->error('Failed to parse save file: ' . $e->getMessage());
         }
-        
-        return null;
     }
 }
