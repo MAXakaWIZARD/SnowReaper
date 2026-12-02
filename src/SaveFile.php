@@ -165,6 +165,7 @@ class SaveFile
     {
         $settings = $this->getDifficultySettings();
         $settings->garageRepairePriceFactor = $enabled ? 0 : 1;
+        $settings->repairPointsCostFactor = $enabled ? 0 : 1;
         
         $this->setDifficultySettings($settings);
     }
