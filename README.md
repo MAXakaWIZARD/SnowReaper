@@ -115,12 +115,17 @@ sr save:gas-stations-refuel:free
 sr save:gas-stations-refuel:off
 ```
 
-## Tests
+## Test data
 Save example files are stored in `tests/saves`:
 1. Plus mode
 2. Hard mode
 3. Plus mode
 4. Normal mode
+
+## Running tests
+```bash
+codecept run
+```
 
 ## Complete commands list
 ```

@@ -24,11 +24,15 @@
         "symfony/process": "~8.2"
     },
     "require-dev": {
-        "marcocesarato/php-conventional-changelog": "dev-main"
+        "marcocesarato/php-conventional-changelog": "dev-main",
+        "codeception/codeception": "^5.3",
+        "codeception/module-asserts": "^3.3",
+        "codeception/module-cli": "^2.0"
     },
     "scripts": {
         "changelog": "conventional-changelog --no-empty-releases",
         "changelog-rewrite": "conventional-changelog --history",
-        "release": "conventional-changelog --commit --no-empty-releases"
+        "release": "conventional-changelog --commit --no-empty-releases",
+        "codecept": "codecept run"
     }
 }
