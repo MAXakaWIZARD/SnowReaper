@@ -72,3 +72,9 @@ sr save:hard:on
 ```bash
 sr save:hard:off
 ```
+
+## Tests
+Save example files are stored in `tests/saves`:
+1. Hard mode
+2. Plus mode
+3. Normal mode

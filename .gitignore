@@ -1,4 +1,4 @@
-vendor
-saves
-tmp
+/vendor
+/saves
+/tmp
 .env
