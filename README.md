@@ -117,6 +117,44 @@ sr save:gas-stations-refuel:off
 
 ## Tests
 Save example files are stored in `tests/saves`:
-1. Hard mode
-2. Plus mode
-3. Normal mode
+1. Plus mode
+2. Hard mode
+3. Plus mode
+4. Normal mode
+
+## Complete commands list
+```
+SnowReaper v0.2.2-2-g050b942
+
+Usage:
+  command [options] [arguments]
+
+Options:
+  -h, --help            Display help for the given command. When no command is given display help for the list command
+      --silent          Do not output any message
+  -q, --quiet           Only errors are displayed. All other output is suppressed
+  -V, --version         Display this application version
+      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output
+  -n, --no-interaction  Do not ask any interactive question
+  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+Available commands:
+  completion                     Dump the shell completion script
+  help                           Display help for a command
+  list                           List commands
+ mods
+  mods:deploy                    Deploy mods
+  mods:list                      List mods
+ save
+  save:add-money                 Add money
+  save:garage-auto-refuel:off    Disable auto refuel in garage
+  save:garage-auto-refuel:on     Enable auto refuel in garage
+  save:garage-auto-repair:off    Disable auto repair in garage
+  save:garage-auto-repair:on     Enable auto repair in garage
+  save:gas-stations-refuel:free  Enable refueling at gas stations (free)
+  save:gas-stations-refuel:off   Disable refueling at gas stations
+  save:gas-stations-refuel:on    Enable refueling at gas stations (1x factor)
+  save:hard:off                  Disable hard mode
+  save:hard:on                   Enable hard mode
+  save:info                      Show save file info
+```
