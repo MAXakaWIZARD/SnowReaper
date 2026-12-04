@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Command;
@@ -13,7 +14,7 @@ use Symfony\Component\Process\Process;
 class ModsDeploy extends ModsManipulationCommand
 {
     protected string $description = 'Deploy mods';
-    
+
     protected function configure(): void
     {
         parent::configure();
@@ -21,7 +22,7 @@ class ModsDeploy extends ModsManipulationCommand
         $this->addArgument(
             name: 'filter',
             mode: InputArgument::OPTIONAL,
-            description: 'filter',
+            description: 'filter (comma-separated)',
             default: '',
         );
         $this->addOption(
@@ -34,7 +35,7 @@ class ModsDeploy extends ModsManipulationCommand
     public function execute(InputInterface $input, OutputInterface $output): int
     {
         parent::execute($input, $output);
-        
+
         $dryRun = (bool) $input->getOption('dry-run');
 
         if (!$this->isWindows() && !$dryRun) {
@@ -66,7 +67,8 @@ class ModsDeploy extends ModsManipulationCommand
         $failedCount = 0;
 
         $filter = strtolower($input->getArgument('filter'));
-        
+        $filters = array_map('trim', explode(',', $filter));
+
         $this->io->title(sprintf(
             '%s%s%s',
             'Deploying mods',
@@ -77,20 +79,20 @@ class ModsDeploy extends ModsManipulationCommand
         $mods = $this->getMods();
         foreach ($mods as $mod) {
             $totalCount++;
-            
-            if (!$this->isMatching($mod, $filter)) {
+
+            if (!$this->isMatching($mod, $filters)) {
                 continue;
             }
 
             $matchedCount++;
 
             $lines = [
-                "{$mod->id}",
-                "{$mod->pakName}.pak",
-                $mod->title,
+                "ID:    {$mod->id}",
+                "Title: {$mod->title}",
+                "Dir:   {$mod->dirName}",
+                "Pak:   {$mod->pakName}.pak",
             ];
             $this->io->section(implode("\n", $lines));
-
 
             $targetPakFilePath = $modsDeployDir . DS . $mod->id . DS . $mod->pakName . '.pak';
             if (!file_exists($targetPakFilePath)) {
@@ -105,7 +107,7 @@ class ModsDeploy extends ModsManipulationCommand
                 '-r',
                 '-ep1',
                 $targetPakFilePath,
-                $mod->pakDirPath . DS. '*',
+                $mod->pakDirPath . DS . '*',
             ];
 
             $process = new Process(
@@ -139,16 +141,20 @@ class ModsDeploy extends ModsManipulationCommand
         return self::SUCCESS;
     }
 
-    protected function isMatching(Mod $mod, string $filter): bool
+    protected function isMatching(Mod $mod, array $filters): bool
     {
-        if (!$filter) {
+        if (empty($filters)) {
             return true;
         }
 
-        if (str_contains(strtolower($mod->dirName), $filter)
-            || str_contains(strtolower($mod->pakName), $filter)
-        ) {
-            return true;
+        foreach ($filters as $filter) {
+            if (
+                str_contains(strtolower($mod->dirName), $filter)
+                || str_contains(strtolower($mod->title), $filter)
+                || str_contains(strtolower($mod->pakName), $filter)
+            ) {
+                return true;
+            }
         }
 
         return false;

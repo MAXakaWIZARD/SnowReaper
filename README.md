@@ -50,6 +50,9 @@ sr mods:deploy tayga -v
 ```bash
 sr mods:deploy tayga --dry-run
 ```
+```bash
+sr mods:deploy tayga,ford --dry-run
+```
 
 ## Save info
 ### On slot 1

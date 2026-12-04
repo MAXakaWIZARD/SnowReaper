@@ -32,6 +32,12 @@ final class ConsoleCest extends AbstractCest
                 ]
             ],
             [
+                'cmd' => 'sr mods:deploy tayga,ford --dry-run',
+                'output' => [
+                    'Deploying mods with filter: tayga,ford (DRY RUN)',
+                ]
+            ],
+            [
                 'cmd' => 'sr save:info',
                 'output' => [
                     'Save info on slot 1:',
