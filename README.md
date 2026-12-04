@@ -40,15 +40,15 @@ sr mods:deploy
 ```
 ### Only those matching provided filter
 ```bash
-sr mods:deploy kenworth
+sr mods:deploy tayga
 ```
 ### Verbose mode
 ```bash
-sr mods:deploy kenworth -v
+sr mods:deploy tayga -v
 ```
 ### Dry run
 ```bash
-sr mods:deploy kenworth --dry-run
+sr mods:deploy tayga --dry-run
 ```
 
 ## Save info

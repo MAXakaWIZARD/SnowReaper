@@ -84,7 +84,13 @@ class ModsDeploy extends ModsManipulationCommand
 
             $matchedCount++;
 
-            $this->io->section($mod->title);
+            $lines = [
+                "{$mod->id}",
+                "{$mod->pakName}.pak",
+                $mod->title,
+            ];
+            $this->io->section(implode("\n", $lines));
+
 
             $targetPakFilePath = $modsDeployDir . DS . $mod->id . DS . $mod->pakName . '.pak';
             if (!file_exists($targetPakFilePath)) {
