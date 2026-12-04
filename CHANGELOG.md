@@ -4,6 +4,16 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.4.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.3.1...v0.4.0) (2026-12-05)
+
+### Features
+
+* Display additional info during mods deployment ([0cd4f6](https://github.com/MAXakaWIZARD/SnowReaper/commit/0cd4f6a2579d77196cf648437f58c38f960a9910))
+* Implement multiple filters in mods deployment ([1d1144](https://github.com/MAXakaWIZARD/SnowReaper/commit/1d1144a9dc7444770f0e343ab47978b276a8c78d))
+
+
+---
+
 ## [0.3.1](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.3.0...v0.3.1) (2026-12-02)
 
 ### Bug Fixes
