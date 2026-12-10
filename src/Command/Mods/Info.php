@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
-use App\Mod;
 use App\ModIo;
 use Symfony\Component\Console\Helper\Table;
 use Symfony\Component\Console\Helper\TableStyle;
@@ -36,7 +35,8 @@ class Info extends ManipulationCommand
         
         $this->io->title('Mod info for: ' . $idsRaw);
         
-        $modio = new Modio($this->getEnvVar('MODIO_TOKEN'));
+        $token = $this->getEnvVar('MODIO_TOKEN', failOnEmpty: true);
+        $modio = new Modio($token);
         
         $modsFetched = 0;
         $table = new Table($output);

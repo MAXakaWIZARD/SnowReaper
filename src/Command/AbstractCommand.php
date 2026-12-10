@@ -45,13 +45,18 @@ abstract class AbstractCommand extends Command
         return $returnCode;
     }
     
-    protected function getEnvVar(string $paramName): string
+    protected function getEnvVar(string $name, bool $failOnEmpty = true): string
     {
-        if (!isset($_SERVER[$paramName])) {
-            throw new RuntimeException("Env variable '$paramName' not found");
+        if (!isset($_SERVER[$name])) {
+            throw new RuntimeException("Env variable '$name' not found");
         }
         
-        return $_SERVER[$paramName];
+        $value = $_SERVER[$name];
+        if ($failOnEmpty && empty($value)) {
+            throw new RuntimeException("Env variable '$name' is empty");
+        }
+        
+        return $value;
     }
     
     protected function isWindows(): bool
