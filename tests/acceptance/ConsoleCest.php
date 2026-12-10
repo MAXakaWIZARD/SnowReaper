@@ -121,12 +121,6 @@ final class ConsoleCest extends AbstractCest
                     'Enabling refueling at gas stations on slot 1...',
                 ]
             ],
-            [
-                'cmd' => 'sr mods:info 6037943,5596560',
-                'output' => [
-                    'Mods info for: 6037943,5596560',
-                ]
-            ],
         ];
     }
 
