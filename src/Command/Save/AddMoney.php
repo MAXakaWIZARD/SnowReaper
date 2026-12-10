@@ -1,11 +1,11 @@
 <?php
 declare(strict_types = 1);
 
-namespace App\Command;
+namespace App\Command\Save;
 
 use Symfony\Component\Console\Input\InputOption;
 
-class SaveAddMoney extends SaveWriteCommand
+class AddMoney extends WriteCommand
 {
     protected string $description = 'Add money';
     

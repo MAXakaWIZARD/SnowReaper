@@ -1,13 +1,14 @@
 <?php
 declare(strict_types = 1);
 
-namespace App\Command;
+namespace App\Command\Save;
 
+use App\Command\AbstractCommand;
 use App\SaveFile;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 
-abstract class SaveManipulationCommand extends AbstractCommand
+abstract class ManipulationCommand extends AbstractCommand
 {
     protected ?SaveFile $saveFile = null;
     

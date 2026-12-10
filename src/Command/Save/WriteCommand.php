@@ -1,12 +1,12 @@
 <?php
 declare(strict_types = 1);
 
-namespace App\Command;
+namespace App\Command\Save;
 
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-abstract class SaveWriteCommand extends SaveManipulationCommand
+abstract class WriteCommand extends ManipulationCommand
 {
     protected string $announcement = 'Doing some stuff';
     

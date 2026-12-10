@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Command;
+namespace App\Command\Mods;
 
 use App\Mod;
 use Symfony\Component\Console\Input\InputArgument;
@@ -11,7 +11,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Process\Process;
 
-class ModsDeploy extends ModsManipulationCommand
+class Deploy extends ManipulationCommand
 {
     protected string $description = 'Deploy mods';
 

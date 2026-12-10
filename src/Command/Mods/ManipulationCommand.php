@@ -1,12 +1,13 @@
 <?php
 declare(strict_types = 1);
 
-namespace App\Command;
+namespace App\Command\Mods;
 
+use App\Command\AbstractCommand;
 use App\Mod;
 use Symfony\Component\Finder\Finder;
 
-abstract class ModsManipulationCommand extends AbstractCommand
+abstract class ManipulationCommand extends AbstractCommand
 {
     /** 
       @return Mod[] 

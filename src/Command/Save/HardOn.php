@@ -1,9 +1,9 @@
 <?php
 declare(strict_types = 1);
 
-namespace App\Command;
+namespace App\Command\Save;
 
-class SaveHardOn extends SaveWriteCommand
+class HardOn extends WriteCommand
 {
     protected string $description = 'Enable hard mode';
     protected string $announcement = 'Enabling hard mode';

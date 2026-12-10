@@ -1,9 +1,9 @@
 <?php
 declare(strict_types = 1);
 
-namespace App\Command;
+namespace App\Command\Save;
 
-class SaveGarageAutoRepairOff extends SaveWriteCommand
+class GarageAutoRepairOff extends WriteCommand
 {
     protected string $description = 'Disable auto repair in garage';
     protected string $announcement = 'Disabling auto garage repair';

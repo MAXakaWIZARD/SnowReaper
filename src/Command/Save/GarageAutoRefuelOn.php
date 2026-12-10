@@ -1,9 +1,9 @@
 <?php
 declare(strict_types = 1);
 
-namespace App\Command;
+namespace App\Command\Save;
 
-class SaveGarageAutoRefuelOn extends SaveWriteCommand
+class GarageAutoRefuelOn extends WriteCommand
 {
     protected string $description = 'Enable auto refuel in garage';
     protected string $announcement = 'Enabling auto garage refueling';

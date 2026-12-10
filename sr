@@ -2,19 +2,19 @@
 <?php
 declare(strict_types = 1);
 
-use App\Command\ModsDeploy;
-use App\Command\ModsList;
-use App\Command\SaveAddMoney;
-use App\Command\SaveGarageAutoRefuelOn;
-use App\Command\SaveGarageAutoRefuelOff;
-use App\Command\SaveGarageAutoRepairOff;
-use App\Command\SaveGarageAutoRepairOn;
-use App\Command\SaveGasStationsRefuelFree;
-use App\Command\SaveGasStationsRefuelOff;
-use App\Command\SaveGasStationsRefuelOn;
-use App\Command\SaveHardOff;
-use App\Command\SaveHardOn;
-use App\Command\SaveInfo;
+use App\Command\Mods\Deploy;
+use App\Command\Mods\ListInstalled;
+use App\Command\Save\AddMoney;
+use App\Command\Save\HardOff;
+use App\Command\Save\HardOn;
+use App\Command\Save\Info;
+use App\Command\Save\GarageAutoRefuelOff;
+use App\Command\Save\GarageAutoRefuelOn;
+use App\Command\Save\GarageAutoRepairOff;
+use App\Command\Save\GarageAutoRepairOn;
+use App\Command\Save\GasStationsRefuelFree;
+use App\Command\Save\GasStationsRefuelOff;
+use App\Command\Save\GasStationsRefuelOn;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Dotenv\Dotenv;
 use Symfony\Component\Process\Process;
@@ -40,19 +40,19 @@ if ($process->isSuccessful()) {
 }
 
 $app->addCommands([
-    new SaveAddMoney('save:add-money'),
-    new SaveInfo('save:info'),
-    new SaveHardOn('save:hard:on'),
-    new SaveHardOff('save:hard:off'),
-    new SaveGarageAutoRefuelOn('save:garage-auto-refuel:on'),
-    new SaveGarageAutoRefuelOff('save:garage-auto-refuel:off'),
-    new SaveGarageAutoRepairOn('save:garage-auto-repair:on'),
-    new SaveGarageAutoRepairOff('save:garage-auto-repair:off'),
-    new SaveGasStationsRefuelOn('save:gas-stations-refuel:on'),
-    new SaveGasStationsRefuelFree('save:gas-stations-refuel:free'),
-    new SaveGasStationsRefuelOff('save:gas-stations-refuel:off'),
-    new ModsDeploy('mods:deploy'),
-    new ModsList('mods:list'),
+    new AddMoney('save:add-money'),
+    new Info('save:info'),
+    new HardOn('save:hard:on'),
+    new HardOff('save:hard:off'),
+    new GarageAutoRefuelOn('save:garage-auto-refuel:on'),
+    new GarageAutoRefuelOff('save:garage-auto-refuel:off'),
+    new GarageAutoRepairOn('save:garage-auto-repair:on'),
+    new GarageAutoRepairOff('save:garage-auto-repair:off'),
+    new GasStationsRefuelOn('save:gas-stations-refuel:on'),
+    new GasStationsRefuelFree('save:gas-stations-refuel:free'),
+    new GasStationsRefuelOff('save:gas-stations-refuel:off'),
+    new Deploy('mods:deploy'),
+    new ListInstalled('mods:list'),
 ]);
 
 $app->run();

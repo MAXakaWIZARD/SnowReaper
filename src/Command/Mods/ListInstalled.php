@@ -1,16 +1,16 @@
 <?php
 declare(strict_types = 1);
 
-namespace App\Command;
+namespace App\Command\Mods;
 
 use Symfony\Component\Console\Helper\Table;
 use Symfony\Component\Console\Helper\TableStyle;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-class ModsList extends ModsManipulationCommand
+class ListInstalled extends ManipulationCommand
 {
-    protected string $description = 'List mods';
+    protected string $description = 'List installed mods';
     
     public function execute(InputInterface $input, OutputInterface $output): int
     {

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types = 1);
 
-namespace App\Command;
+namespace App\Command\Save;
 
-class SaveGasStationsRefuelOff extends SaveWriteCommand
+class GasStationsRefuelOff extends WriteCommand
 {
     protected string $description = 'Disable refueling at gas stations';
     protected string $announcement = 'Disabling refueling at gas stations';

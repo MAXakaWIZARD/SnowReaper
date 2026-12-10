@@ -1,9 +1,9 @@
 <?php
 declare(strict_types = 1);
 
-namespace App\Command;
+namespace App\Command\Save;
 
-class SaveHardOff extends SaveWriteCommand
+class HardOff extends WriteCommand
 {
     protected string $announcement = 'Disabling hard mode';
     
