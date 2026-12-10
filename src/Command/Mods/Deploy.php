@@ -44,8 +44,8 @@ class Deploy extends ManipulationCommand
         }
 
         try {
-            $winrarBin = $this->getEnvVar('WINRAR_BIN');
-            $modsDeployDir = $this->getEnvVar('MODS_DEPLOY_DIR');
+            $winrarBin = $this->getEnvVar('SR_WINRAR_BIN');
+            $modsDeployDir = $this->getEnvVar('SR_MODS_DEPLOY_DIR');
         } catch (\Exception $e) {
             $this->io->error($e->getMessage());
             return self::FAILURE;

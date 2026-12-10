@@ -17,7 +17,7 @@ abstract class ManipulationCommand extends AbstractCommand
     {
         $mods = [];
         if (!$sourceDir) {
-            $sourceDir = $this->getEnvVar('MODS_SOURCE_DIR');
+            $sourceDir = $this->getEnvVar('SR_MODS_SOURCE_DIR');
         }
         
         $dirs = new Finder()

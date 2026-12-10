@@ -18,14 +18,14 @@ Snowrunner save manipulation and mods deployment tool
 ## Setting up
 ### Save manipulation setup
    * create `.env` file (see `.env.example`)
-   * set `SAVES_DIR` env var
+   * set `SR_SAVES_DIR` env var
    * run `composer i`
 ### Mods deployment setup
    * create `.env` file (see `.env.example`)
-   * set `MODS_SOURCE_DIR` var to point to directory with custom modified mods, each directory name in format `{mod_id}_{whatever_mod_name}`, only `mod_id` is important (like `12345_kenworth`)
-   * set `MODS_DEPLOY_DIR` var to `modio` deployment destination
-   * set `MODIO_TOKEN` var (only needed for `mods:info` command)
-   * install WinRAR and set `WINRAR_BIN` env var
+   * set `SR_MODS_SOURCE_DIR` var to point to directory with custom modified mods, each directory name in format `{mod_id}_{whatever_mod_name}`, only `mod_id` is important (like `12345_kenworth`)
+   * set `SR_MODS_DEPLOY_DIR` var to `modio` deployment destination
+   * set `SR_MODIO_TOKEN` var (only needed for `mods:info` command)
+   * install WinRAR and set `SR_WINRAR_BIN` env var
    * run `composer i`
 
 
