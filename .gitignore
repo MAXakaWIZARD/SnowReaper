@@ -2,5 +2,12 @@
 /saves
 /tmp
 .env
+
+###> codeception/codeception ###
 /tests/_output
 /tests/_support/_generated
+###> codeception/codeception ###
+
+###> squizlabs/php_codesniffer ###
+/.phpcs-cache
+###< squizlabs/php_codesniffer ###

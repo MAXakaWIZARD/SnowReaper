@@ -14,6 +14,9 @@
     "config": {
         "platform": {
             "php": "8.5.2"
+        },
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
         }
     },
     "require": {
@@ -27,12 +30,20 @@
         "marcocesarato/php-conventional-changelog": "dev-main",
         "codeception/codeception": "^5.3",
         "codeception/module-asserts": "^3.3",
-        "codeception/module-cli": "^2.0"
+        "codeception/module-cli": "^2.0",
+        "phpcompatibility/php-compatibility": "~10@dev",
+        "squizlabs/php_codesniffer": "~4"
     },
     "scripts": {
         "changelog": "conventional-changelog --no-empty-releases",
         "changelog-rewrite": "conventional-changelog --history",
         "release": "conventional-changelog --commit --no-empty-releases",
-        "codecept": "codecept run"
+        "codecept": "codecept run",
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf",
+        "tests": [
+            "@phpcs",
+            "@codecept"
+        ]
     }
 }
