@@ -13,14 +13,16 @@ abstract class ManipulationCommand extends AbstractCommand
     /** 
       @return Mod[] 
      */
-    protected function getMods(): array
+    protected function getMods(string $sourceDir = ''): array
     {
         $mods = [];
-        $modsSourceDir = $this->getEnvVar('MODS_SOURCE_DIR');
+        if (!$sourceDir) {
+            $sourceDir = $this->getEnvVar('MODS_SOURCE_DIR');
+        }
         
         $dirs = new Finder()
             ->directories()
-            ->in($modsSourceDir)
+            ->in($sourceDir)
             ->depth(0);
         foreach ($dirs as $dir) {
             $mods[] = new Mod($dir);

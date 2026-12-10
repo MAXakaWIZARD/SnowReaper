@@ -17,7 +17,7 @@ class ListInstalled extends ManipulationCommand
     {
         parent::execute($input, $output);
         
-        $this->io->title('Mods list');
+        $this->io->title('Installed mods list');
         
         $table = new Table($output);
 
@@ -25,14 +25,15 @@ class ListInstalled extends ManipulationCommand
         $idStyle->setPadType(STR_PAD_LEFT);
         $table->setColumnStyle(0, $idStyle);
         
-        $table->setHeaders(['ID', 'Dir', 'Pak', 'Title']);
+        $table->setHeaders(['ID', 'Dir', 'Pak', 'Title', 'Ver']);
         
-        foreach ($this->getMods() as $mod) {
+        foreach ($this->getMods($this->getEnvVar('MODS_DEPLOY_DIR')) as $mod) {
             $table->addRow([
                 $mod->id, 
                 $mod->dirName, 
                 $mod->pakName, 
                 $mod->title,
+                $mod->version,
             ]);
         }
         

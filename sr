@@ -5,10 +5,11 @@ declare(strict_types = 1);
 
 use App\Command\Mods\Deploy;
 use App\Command\Mods\ListInstalled;
+use App\Command\Mods\ListCustom;
 use App\Command\Save\AddMoney;
 use App\Command\Save\HardOff;
 use App\Command\Save\HardOn;
-use App\Command\Save\Info;
+use App\Command\Save\Info as SaveInfo;
 use App\Command\Save\GarageAutoRefuelOff;
 use App\Command\Save\GarageAutoRefuelOn;
 use App\Command\Save\GarageAutoRepairOff;
@@ -42,7 +43,7 @@ if ($process->isSuccessful()) {
 
 $app->addCommands([
     new AddMoney('save:add-money'),
-    new Info('save:info'),
+    new SaveInfo('save:info'),
     new HardOn('save:hard:on'),
     new HardOff('save:hard:off'),
     new GarageAutoRefuelOn('save:garage-auto-refuel:on'),
@@ -53,7 +54,8 @@ $app->addCommands([
     new GasStationsRefuelFree('save:gas-stations-refuel:free'),
     new GasStationsRefuelOff('save:gas-stations-refuel:off'),
     new Deploy('mods:deploy'),
-    new ListInstalled('mods:list'),
+    new ListCustom('mods:list:custom|mods:list'),
+    new ListInstalled('mods:list:installed'),
 ]);
 
 $app->run();

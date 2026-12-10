@@ -23,6 +23,12 @@ class Mod
         }
     }
     
+    private(set) string $version {
+        get {
+            return $this->version;
+        }
+    }
+    
     public string $dirName {
         get {
             return $this->dirInfo->getBasename();
@@ -41,7 +47,7 @@ class Mod
         }
     }
     
-    protected array $meta;
+    protected object $meta;
     protected SplFileInfo $dirInfo;
     protected SplFileInfo $pakInfo;
 
@@ -63,15 +69,16 @@ class Mod
         try {
             $this->meta = json_decode(
                 json: file_get_contents($modioJsonPath),
-                associative: true,
+                associative: false,
                 flags: JSON_THROW_ON_ERROR,
             );
         } catch (JsonException $e) {
             throw new Exception("Failed to decode $modioJsonPath: {$e->getMessage()}");
         }
         
-        $this->id = (int) $this->meta['id'];
-        $this->title = $this->meta['name'];
+        $this->id = (int) $this->meta->id;
+        $this->title = $this->meta->name;
+        $this->version = $this->meta->modfile->version ?? '';
     }
     
     protected function parsePakDir(): void

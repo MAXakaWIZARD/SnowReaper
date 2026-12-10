@@ -28,9 +28,22 @@ Snowrunner save manipulation and mods deployment tool
    * run `composer i`
 
 
-## List mods
+## List custom mods
 ```bash
 sr mods:list
+```
+```bash
+sr mods:list:custom
+```
+
+## List installed mods
+```bash
+sr mods:list:installed
+```
+
+## Display mods info
+```bash
+sr mods:info 6037943,5596560
 ```
 
 ## Deploy mods
@@ -152,7 +165,8 @@ Available commands:
   list                           List commands
  mods
   mods:deploy                    Deploy mods
-  mods:list                      List mods
+  mods:list:custom               [mods:list] List custom mods
+  mods:list:installed            List installed mods
  save
   save:add-money                 Add money
   save:garage-auto-refuel:off    Disable auto refuel in garage
