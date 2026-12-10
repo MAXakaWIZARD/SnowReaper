@@ -4,6 +4,21 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.5.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.4.0...v0.5.0) (2026-12-10)
+
+### Features
+
+* Add installed mods command, display mods versions in output ([e2b786](https://github.com/MAXakaWIZARD/SnowReaper/commit/e2b78635246f1ddbcc590911e46b18640dbaa273))
+* Add mods info command, improve mods list commands ([79040a](https://github.com/MAXakaWIZARD/SnowReaper/commit/79040ab6519ad4d87bc4311dbe35f964362f5343))
+* Fail on empty env vars by default ([5ca024](https://github.com/MAXakaWIZARD/SnowReaper/commit/5ca024d7c5e6ea050dd12145bbd8097aa3e4080a))
+
+### Bug Fixes
+
+* Put modio logging behind the flag ([105972](https://github.com/MAXakaWIZARD/SnowReaper/commit/105972d563c60ab15abf81c9d12f75dbafa99a65))
+
+
+---
+
 ## [0.4.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.3.1...v0.4.0) (2026-12-05)
 
 ### Features
