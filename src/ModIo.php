@@ -57,7 +57,7 @@ class ModIo
         }
         
         if ($this->loggingEnabled) {
-            file_put_contents(__DIR__ . '/../tmp/' . $id . '.json', $response->getContent());
+            file_put_contents(BASE_PATH . '/tmp/' . $id . '.json', $response->getContent());
         }
 
         return Mod::fromJson($response->getContent());
