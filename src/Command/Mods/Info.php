@@ -36,7 +36,7 @@ class Info extends ManipulationCommand
         $this->io->title('Mod info for: ' . $idsRaw);
         
         $token = $this->getEnvVar('SR_MODIO_TOKEN');
-        $modio = new Modio($token);
+        $modio = new Modio($token, loggingEnabled: $this->output->isDebug());
         
         $modsFetched = 0;
         $table = new Table($output);

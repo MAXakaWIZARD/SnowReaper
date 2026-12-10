@@ -7,6 +7,7 @@ namespace App;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Symfony\Contracts\HttpClient\ResponseInterface;
 
 class ModIo
 {
@@ -16,9 +17,10 @@ class ModIo
     private string $token = '';
     private bool $loggingEnabled = false;
     
-    public function __construct(string $token)
+    public function __construct(string $token, bool $loggingEnabled = false)
     {
         $this->token = $token;
+        $this->loggingEnabled = $loggingEnabled;
     }
     
     protected function initClient(): void
@@ -56,10 +58,30 @@ class ModIo
             );
         }
         
-        if ($this->loggingEnabled) {
-            file_put_contents(BASE_PATH . '/tmp/' . $id . '.json', $response->getContent());
-        }
+        $this->logModInfo($id, $response);
 
         return Mod::fromJson($response->getContent());
+    }
+    
+    protected function logModInfo(int $id, ResponseInterface $response): void
+    {
+        if (!$this->loggingEnabled) {
+            return;
+        }
+        
+        // in order to save it pretty printed, we need decode and re-encode
+        
+        $decoded = json_decode(
+            json: $response->getContent(),
+            associative: true,
+            flags: JSON_THROW_ON_ERROR,    
+        );
+        
+        $encoded = json_encode(
+            value: $decoded, 
+            flags: JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT,
+        );
+        
+        file_put_contents(BASE_PATH . '/tmp/' . $id . '.json', $encoded);
     }
 }

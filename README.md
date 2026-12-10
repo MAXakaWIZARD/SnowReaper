@@ -46,6 +46,10 @@ sr mods:list:installed
 ```bash
 sr mods:info 6037943,5596560
 ```
+### Log mods json to `tmp` dir
+```bash
+sr mods:info 6037943,5596560 -vvv
+```
 
 ## Deploy mods
 ### All mods
