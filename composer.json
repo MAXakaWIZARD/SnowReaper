@@ -24,6 +24,8 @@
         "symfony/console": "~8.2",
         "symfony/dotenv": "~8.2",
         "symfony/finder": "~8.2",
+        "symfony/http-client": "~8.2",
+        "symfony/http-foundation": "~8.2",
         "symfony/process": "~8.2"
     },
     "require-dev": {

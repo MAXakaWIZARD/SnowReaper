@@ -1,6 +1,7 @@
 /vendor
 /saves
 /tmp
+/mods
 .env
 
 ###> codeception/codeception ###

@@ -17,6 +17,7 @@
         <exclude name="PHPCompatibility.ParameterValues.NewTrimCharactersDefault.NotSet"/>
         <exclude name="PSR2.Classes.PropertyDeclaration.Multiple"/>
         <exclude name="PSR2.Classes.PropertyDeclaration"/>
+        <exclude name="PHPCompatibility.Syntax.RemovedCurlyBraceArrayAccess.Removed"/>
     </rule>
 
     <!-- Check for cross-version support for PHP 8.5 and higher -->

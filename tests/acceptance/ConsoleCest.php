@@ -44,6 +44,12 @@ final class ConsoleCest extends AbstractCest
                 ]
             ],
             [
+                'cmd' => 'sr mods:info 6037943',
+                'output' => [
+                    'Mod info for: 6037943',
+                ]
+            ],
+            [
                 'cmd' => 'sr mods:deploy tayga,ford --dry-run',
                 'output' => [
                     'Deploying mods with filter: tayga,ford (DRY RUN)',
@@ -113,6 +119,12 @@ final class ConsoleCest extends AbstractCest
                 'cmd' => 'sr save:gas-stations-refuel:on',
                 'output' => [
                     'Enabling refueling at gas stations on slot 1...',
+                ]
+            ],
+            [
+                'cmd' => 'sr mods:info 6037943,5596560',
+                'output' => [
+                    'Mods info for: 6037943,5596560',
                 ]
             ],
         ];

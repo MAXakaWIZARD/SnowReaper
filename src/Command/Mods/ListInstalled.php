@@ -25,12 +25,12 @@ class ListInstalled extends ManipulationCommand
         $idStyle->setPadType(STR_PAD_LEFT);
         $table->setColumnStyle(0, $idStyle);
         
-        $table->setHeaders(['ID', 'Dir', 'Pak', 'Title', 'Ver']);
+        $table->setHeaders(['ID', 'User', 'Pak', 'Title', 'Ver']);
         
         foreach ($this->getMods($this->getEnvVar('MODS_DEPLOY_DIR')) as $mod) {
             $table->addRow([
                 $mod->id, 
-                $mod->dirName, 
+                $mod->username, 
                 $mod->pakName, 
                 $mod->title,
                 $mod->version,

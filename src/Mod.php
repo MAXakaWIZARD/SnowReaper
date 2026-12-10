@@ -29,72 +29,138 @@ class Mod
         }
     }
     
-    public string $dirName {
+    private(set) string $username {
         get {
-            return $this->dirInfo->getBasename();
+            return $this->username;
         }
     }
     
-    public string $pakName {
+    private(set) string $dirName {
         get {
-            return $this->pakInfo->getBasename();
+            return $this->dirName;
         }
     }
     
-    public string $pakDirPath {
+    private(set) string $pakName {
         get {
-            return $this->pakInfo->getRealPath();
+            return $this->pakName;
         }
     }
     
-    protected object $meta;
-    protected SplFileInfo $dirInfo;
-    protected SplFileInfo $pakInfo;
-
-    public function __construct(SplFileInfo $modDirInfo)
+    private(set) string $pakDirPath {
+        get {
+            return $this->pakDirPath;
+        }
+    }
+    
+    private(set) string $dateAdded = '' {
+        get {
+            return $this->dateAdded;
+        }
+    }
+    
+    private(set) string $dateUpdated = '' {
+        get {
+            return $this->dateUpdated;
+        }
+    }
+    
+    public static function fromDir(SplFileInfo $modDirInfo): self
     {
-        $this->dirInfo = $modDirInfo;
-        
-        $this->parsePakDir();
-        $this->parseMeta();
-    }
-    
-    protected function parseMeta(): void
-    {
-        $modioJsonPath = $this->dirInfo->getRealPath() . DS . 'modio.json';
+        $modioJsonPath = $modDirInfo->getRealPath() . DS . 'modio.json';
         if (!file_exists($modioJsonPath)) {
             throw new Exception("File not found: $modioJsonPath");
         }
         
+        $json = @file_get_contents($modioJsonPath);
+        if ($json === false) {
+            throw new Exception("File read error: $modioJsonPath");
+        }
+        
+        $mod = self::fromJson($json);
+        $mod->dirName = $modDirInfo->getBasename();
+        
+        $pakDir = self::getPakDir($modDirInfo);
+        if ($pakDir) {
+            $mod->pakName = $pakDir->getBasename();
+            $mod->pakDirPath = $pakDir->getRealPath();
+        } else {
+            $pakFile = self::getPakFile($modDirInfo);
+            if ($pakFile) {
+                $mod->pakName = $pakFile->getFilenameWithoutExtension();
+                $mod->pakDirPath = str_replace('.pak', '', $pakFile->getRealPath());
+            }
+        }
+        
+        return $mod;
+    }
+    
+    public static function fillFromJson(self $mod, string $json): void
+    {
         try {
-            $this->meta = json_decode(
-                json: file_get_contents($modioJsonPath),
+            $meta = json_decode(
+                json: $json,
                 associative: false,
                 flags: JSON_THROW_ON_ERROR,
             );
         } catch (JsonException $e) {
-            throw new Exception("Failed to decode $modioJsonPath: {$e->getMessage()}");
+            throw new Exception("Failed to decode mod JSON: {$e->getMessage()}");
         }
         
-        $this->id = (int) $this->meta->id;
-        $this->title = $this->meta->name;
-        $this->version = $this->meta->modfile->version ?? '';
+        $mod->id = (int) $meta->id;
+        $mod->title = $meta->name;
+        $mod->username = $meta->submitted_by->username ?? '';
+        
+        $mod->version = $meta->modfile->version ?? '';
+        if ($meta->date_added) {
+            $mod->dateAdded = date('Y-m-d', $meta->date_added);
+        }
+        if ($meta->date_updated) {
+            $mod->dateUpdated = date('Y-m-d', $meta->date_updated);
+        }
+    }
+
+    public static function fromJson(string $json): self
+    {
+        $mod = new self();
+        self::fillFromJson($mod, $json);
+        
+        return $mod;
     }
     
-    protected function parsePakDir(): void
+    protected static function getPakDir(SplFileInfo $dirInfo): ?SplFileInfo
     {
         $dirs = new Finder()
             ->directories()
-            ->in($this->dirInfo->getRealPath())
+            ->in($dirInfo->getRealPath())
             ->depth(0);
         
         if (!$dirs->hasResults()) {
-            throw new Exception("No subdirs found in {$this->dirInfo->getRealPath()}");
+            return null;
         }
         
         $iterator = $dirs->getIterator();
         $iterator->rewind();
         
-        $this->pakInfo = $iterator->current();
+        return $iterator->current();
+    }
+    
+    protected static function getPakFile(SplFileInfo $dirInfo): ?SplFileInfo
+    {
+        $files = new Finder()
+            ->files()
+            ->in($dirInfo->getRealPath())
+            ->name('*.pak')
+            ->notName(['pc.pak', 'xbox_*', 'playstation_*', 'switch*'])
+            ->depth(0);
+        
+        if (!$files->hasResults()) {
+            return null;
+        }
+        
+        $iterator = $files->getIterator();
+        $iterator->rewind();
+        
+        return $iterator->current();
     }
 }

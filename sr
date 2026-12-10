@@ -4,6 +4,7 @@
 declare(strict_types = 1);
 
 use App\Command\Mods\Deploy;
+use App\Command\Mods\Info as ModsInfo;
 use App\Command\Mods\ListInstalled;
 use App\Command\Mods\ListCustom;
 use App\Command\Save\AddMoney;
@@ -56,6 +57,7 @@ $app->addCommands([
     new Deploy('mods:deploy'),
     new ListCustom('mods:list:custom|mods:list'),
     new ListInstalled('mods:list:installed'),
+    new ModsInfo('mods:info'),
 ]);
 
 $app->run();

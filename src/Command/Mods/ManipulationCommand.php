@@ -25,7 +25,7 @@ abstract class ManipulationCommand extends AbstractCommand
             ->in($sourceDir)
             ->depth(0);
         foreach ($dirs as $dir) {
-            $mods[] = new Mod($dir);
+            $mods[] = Mod::fromDir($dir);
         }
         
         return $mods;
