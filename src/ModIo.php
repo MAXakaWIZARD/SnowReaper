@@ -14,6 +14,7 @@ class ModIo
     
     private ?HttpClientInterface $client = null;
     private string $token = '';
+    private bool $loggingEnabled = false;
     
     public function __construct(string $token)
     {
@@ -55,7 +56,9 @@ class ModIo
             );
         }
         
-        file_put_contents(__DIR__ . '/../tmp/' . $id . '.json', $response->getContent());
+        if ($this->loggingEnabled) {
+            file_put_contents(__DIR__ . '/../tmp/' . $id . '.json', $response->getContent());
+        }
 
         return Mod::fromJson($response->getContent());
     }
