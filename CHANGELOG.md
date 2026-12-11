@@ -4,6 +4,23 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.6.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.5.0...v0.6.0) (2026-12-11)
+
+### Features
+
+* Add ability to enable modio logging via verbosity param ([9b4047](https://github.com/MAXakaWIZARD/SnowReaper/commit/9b4047cd2fbd1865690b36000cf9146bc5910f8d))
+* Add more command aliases ([feb788](https://github.com/MAXakaWIZARD/SnowReaper/commit/feb788d0ed53960555968440e82168f7eec3ac00))
+* Add prefix to all env vars ([e0a3f1](https://github.com/MAXakaWIZARD/SnowReaper/commit/e0a3f1c0dc6b5b3b5f10bba404f050e4a52cc3c1))
+* Implement mods:install and mods:remove commands ([6c5eca](https://github.com/MAXakaWIZARD/SnowReaper/commit/6c5ecad78698906c4ef0a20fc1979c7139ee6717))
+
+### Bug Fixes
+
+* Fix wrong env var references ([5a72cc](https://github.com/MAXakaWIZARD/SnowReaper/commit/5a72cc998e4cc5f55e2d82e49d473f48bbe7f2cc))
+* Reuse BASE_PATH for logging ([6bc6a4](https://github.com/MAXakaWIZARD/SnowReaper/commit/6bc6a481ef1a44a241bcd1ab328aa9051ebd0985))
+
+
+---
+
 ## [0.5.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.4.0...v0.5.0) (2026-12-10)
 
 ### Features
