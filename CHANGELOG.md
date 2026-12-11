@@ -4,6 +4,15 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.6.1](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.6.0...v0.6.1) (2026-12-11)
+
+### Bug Fixes
+
+* Uncomment temporary commented download and deletion code ([94f8cc](https://github.com/MAXakaWIZARD/SnowReaper/commit/94f8cc9e2e586cf92ee1ca5362f5f7522d0e33c7))
+
+
+---
+
 ## [0.6.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.5.0...v0.6.0) (2026-12-11)
 
 ### Features

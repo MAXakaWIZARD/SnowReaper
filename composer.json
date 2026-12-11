@@ -1,7 +1,7 @@
 {
     "name": "maxakawizard/snow-reaper",
     "description": "Snowrunner utility",
-    "version": "0.6.0",
+    "version": "0.6.1",
     "license": "MIT",
     "minimum-stability": "stable",
     "autoload": {
