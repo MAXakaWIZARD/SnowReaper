@@ -162,7 +162,7 @@ codecept run
 
 ## Complete commands list
 ```
-SnowReaper v0.2.2-2-g050b942
+SnowReaper v0.5.0-8-g6c5ecad
 
 Usage:
   command [options] [arguments]
@@ -181,11 +181,12 @@ Available commands:
   help                           Display help for a command
   list                           List commands
  mods
-  mods:deploy                    Deploy mods
+  mods:deploy                    [mods:d] Deploy mods
   mods:info                      Display mod(s) info
-  mods:install                   Install mod(s)
-  mods:list:custom               [mods:list] List custom mods
-  mods:list:installed            List installed mods
+  mods:install                   [mods:i] Install mod(s)
+  mods:list:custom               [mods:lc] List custom mods
+  mods:list:installed            [mods:li] List installed mods
+  mods:remove                    [mods:rm] Remove mod(s)
  save
   save:add-money                 Add money
   save:garage-auto-refuel:off    Disable auto refuel in garage
