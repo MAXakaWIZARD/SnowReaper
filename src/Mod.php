@@ -81,7 +81,7 @@ class Mod
         get {
             return $this->meta->logo->thumb_320x180 ?? '';
         }
-        set (string $value) {
+        set(string $value) {
             $this->meta->logo->thumb_320x180 = $value;
         }
     }
@@ -90,7 +90,7 @@ class Mod
         get {
             return $this->meta->logo->thumb_640x360 ?? '';
         }
-        set (string $value) {
+        set(string $value) {
             $this->meta->logo->thumb_640x360 = $value;
         }
     }
