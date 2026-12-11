@@ -4,6 +4,19 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.7.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.6.1...v0.7.0) (2026-12-11)
+
+### Features
+
+* Add meta-only flag for mods:install command ([b722f8](https://github.com/MAXakaWIZARD/SnowReaper/commit/b722f8f5e635eefa9e9da60814f40ecba3053e4b))
+
+### Bug Fixes
+
+* Fix mod image references ([fd86ed](https://github.com/MAXakaWIZARD/SnowReaper/commit/fd86ed6b9b947c846cd8ad121287ce9bf5d177f9))
+
+
+---
+
 ## [0.6.1](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.6.0...v0.6.1) (2026-12-11)
 
 ### Bug Fixes
