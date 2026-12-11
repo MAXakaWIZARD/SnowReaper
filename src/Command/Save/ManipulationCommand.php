@@ -30,7 +30,7 @@ abstract class ManipulationCommand extends AbstractCommand
         $slot = (int) $input->getOption('slot');
         
         try {
-            $this->saveFile = new SaveFile($_SERVER['SAVES_DIR'], $slot);
+            $this->saveFile = new SaveFile($this->getEnvVar('SR_SAVES_DIR'), $slot);
         } catch (\Exception $e) {
             $this->io->error('Failed to parse save file: ' . $e->getMessage());
         }

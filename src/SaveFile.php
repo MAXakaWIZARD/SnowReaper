@@ -45,7 +45,7 @@ class SaveFile
     
     public string $filePath {
         get {
-            return "{$this->dir}/{$this->fileName}";
+            return $this->dir . DS . $this->fileName;
         }
     }
     

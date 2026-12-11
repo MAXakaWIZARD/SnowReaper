@@ -39,7 +39,7 @@ class Info extends ManipulationCommand
         $table->setColumnStyle(1, $sizeStyle);
         
         $table->addRow(['Slot', $this->saveFile->slot]);
-        $table->addRow(['Dir', $_SERVER['SAVES_DIR']]);
+        $table->addRow(['Dir', $this->getEnvVar('SR_SAVES_DIR')]);
         $table->addRow(['File', $this->saveFile->fileName]);
         
         $table->addRow(new TableSeparator());
