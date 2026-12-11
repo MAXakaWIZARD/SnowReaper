@@ -112,7 +112,7 @@ class Install extends ManipulationCommand
             
             // 3. download and unpack the archive
             $this->io->writeln("Downloading mod...");
-            //$this->downloadMod($mod, $modInstallDir);
+            $this->downloadMod($mod, $modInstallDir);
             
             // 4. register the mod in user_profile.cfg
             $this->io->writeln("Registering mod...");

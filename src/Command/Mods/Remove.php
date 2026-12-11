@@ -78,7 +78,7 @@ class Remove extends ManipulationCommand
             try {
                 // deletetion will silently fail if dir not exists
                 $fs = new Filesystem();
-                //$fs->remove($modInstallDir);
+                $fs->remove($modInstallDir);
             } catch (IOExceptionInterface $e) {
                 throw new RuntimeException("Failed to delete the directory {$modInstallDir} Error: {$e->getMessage()}");
             }
