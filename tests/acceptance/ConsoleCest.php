@@ -50,6 +50,12 @@ final class ConsoleCest extends AbstractCest
                 ]
             ],
             [
+                'cmd' => 'sr mods:rm 123',
+                'output' => [
+                    'Mod #123 is not installed',
+                ]
+            ],
+            [
                 'cmd' => 'sr mods:deploy tayga,ford --dry-run',
                 'output' => [
                     'Deploying mods with filter: tayga,ford (DRY RUN)',

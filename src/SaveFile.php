@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App;
 
+use Exception;
 use InvalidArgumentException;
+use RuntimeException;
 
 class SaveFile
 {
@@ -69,10 +71,14 @@ class SaveFile
             throw new InvalidArgumentException('File not found: ' . $this->filePath);
         }
         
-        $this->rawData = json_decode(
-            json: trim(file_get_contents($this->filePath)),
-            flags: JSON_THROW_ON_ERROR,
-        );
+        try {
+            $this->rawData = json_decode(
+                json: trim(file_get_contents($this->filePath)),
+                flags: JSON_THROW_ON_ERROR,
+            );
+        } catch (Exception $e) {
+            throw new RuntimeException("Failed to parse save file: {$e->getMessage()}");
+        }
     }
     
     public function getData(): object

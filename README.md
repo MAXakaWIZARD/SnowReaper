@@ -8,6 +8,8 @@ Snowrunner save manipulation and mods deployment tool
 * enable/disable garage auto refueling and repairs
 * enable/disable refueling at gas stations
 * custom mods listing/deployment
+* installed mods listing
+* mod.io mods installation/removal
 
 ## Env
 * PHP 8.5
@@ -24,7 +26,7 @@ Snowrunner save manipulation and mods deployment tool
    * create `.env` file (see `.env.example`)
    * set `SR_MODS_SOURCE_DIR` var to point to directory with custom modified mods, each directory name in format `{mod_id}_{whatever_mod_name}`, only `mod_id` is important (like `12345_kenworth`)
    * set `SR_MODS_DEPLOY_DIR` var to `modio` deployment destination
-   * set `SR_MODIO_TOKEN` var (only needed for `mods:info` command)
+     * set `SR_MODIO_TOKEN` var (only needed for `mods:info` and `mods:install` commands)
    * install WinRAR and set `SR_WINRAR_BIN` env var
    * run `composer i`
 
@@ -42,7 +44,7 @@ sr mods:list:custom
 sr mods:list:installed
 ```
 
-## Display mods info
+## Display mods info (from mod.io)
 ```bash
 sr mods:info 6037943,5596560
 ```
@@ -70,6 +72,16 @@ sr mods:deploy tayga --dry-run
 ```
 ```bash
 sr mods:deploy tayga,ford --dry-run
+```
+
+## Install mods (from mod.io)
+```bash
+sr mods:install 6037943,5596560
+```
+
+## Remove mods (from mod.io)
+```bash
+sr mods:remove 6037943
 ```
 
 ## Save info
@@ -171,6 +183,7 @@ Available commands:
  mods
   mods:deploy                    Deploy mods
   mods:info                      Display mod(s) info
+  mods:install                   Install mod(s)
   mods:list:custom               [mods:list] List custom mods
   mods:list:installed            List installed mods
  save
