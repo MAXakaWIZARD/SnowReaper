@@ -41,13 +41,13 @@ class Mod
         }
     }
     
-    private(set) string $pakName {
+    private(set) string $pakName = '' {
         get {
             return $this->pakName;
         }
     }
     
-    private(set) string $pakDirPath {
+    private(set) string $pakDirPath = '' {
         get {
             return $this->pakDirPath;
         }
@@ -62,6 +62,42 @@ class Mod
     private(set) string $dateUpdated = '' {
         get {
             return $this->dateUpdated;
+        }
+    }
+    
+    private(set) string $downloadUrl = '' {
+        get {
+            return $this->downloadUrl;
+        }
+    }
+    
+    private(set) string $downloadFilename = '' {
+        get {
+            return $this->downloadFilename;
+        }
+    }
+    
+    public string $logo320Url {
+        get {
+            return $this->meta->logo->thumb_320x180 ?? '';
+        }
+        set (string $value) {
+            $this->meta->logo->thumb_320x180 = $value;
+        }
+    }
+    
+    public string $logo640Url {
+        get {
+            return $this->meta->logo->thumb_640x360 ?? '';
+        }
+        set (string $value) {
+            $this->meta->logo->thumb_640x360 = $value;
+        }
+    }
+    
+    private(set) ?object $meta = null {
+        get {
+            return $this->meta;
         }
     }
     
@@ -107,6 +143,8 @@ class Mod
             throw new Exception("Failed to decode mod JSON: {$e->getMessage()}");
         }
         
+        $mod->meta = $meta;
+        
         $mod->id = (int) $meta->id;
         $mod->title = $meta->name;
         $mod->username = $meta->submitted_by->username ?? '';
@@ -118,6 +156,9 @@ class Mod
         if ($meta->date_updated) {
             $mod->dateUpdated = date('Y-m-d', $meta->date_updated);
         }
+        
+        $mod->downloadUrl = $meta->modfile->download->binary_url ?? '';
+        $mod->downloadFilename = $meta->modfile->filename ?? 'mod.zip';
     }
 
     public static function fromJson(string $json): self
@@ -162,5 +203,15 @@ class Mod
         $iterator->rewind();
         
         return $iterator->current();
+    }
+
+    public function writeMeta(string $filePath): bool
+    {
+        $encoded = json_encode(
+            value: $this->meta, 
+            flags: JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT,
+        );
+        
+        return file_put_contents($filePath, $encoded) !== false;
     }
 }

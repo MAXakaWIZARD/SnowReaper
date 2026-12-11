@@ -58,30 +58,12 @@ class ModIo
             );
         }
         
-        $this->logModInfo($id, $response);
-
-        return Mod::fromJson($response->getContent());
-    }
-    
-    protected function logModInfo(int $id, ResponseInterface $response): void
-    {
-        if (!$this->loggingEnabled) {
-            return;
+        $mod = Mod::fromJson($response->getContent());
+        
+        if ($this->loggingEnabled) {
+            $mod->writeMeta(BASE_PATH . "/tmp/{$id}.json");
         }
         
-        // in order to save it pretty printed, we need decode and re-encode
-        
-        $decoded = json_decode(
-            json: $response->getContent(),
-            associative: true,
-            flags: JSON_THROW_ON_ERROR,    
-        );
-        
-        $encoded = json_encode(
-            value: $decoded, 
-            flags: JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT,
-        );
-        
-        file_put_contents(BASE_PATH . '/tmp/' . $id . '.json', $encoded);
+        return $mod;
     }
 }
