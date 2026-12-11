@@ -97,12 +97,12 @@ class Install extends ManipulationCommand
             $thumbPath = $modInstallDir . DS . 'thumb_320x180.png';
             $response = $this->client->request('GET', $mod->logo320Url);
             file_put_contents($thumbPath, $response->getContent());
-            $mod->logo320Url = $thumbPath;
+            $mod->logo320Url = 'file:///' . $thumbPath;
             
-            $thumbPath = $modInstallDir . DS . 'thumb_640x640.png';
+            $thumbPath = $modInstallDir . DS . 'thumb_640x360.png';
             $response = $this->client->request('GET', $mod->logo640Url);
             file_put_contents($thumbPath, $response->getContent());
-            $mod->logo640Url = $thumbPath;
+            $mod->logo640Url = 'file:///' . $thumbPath;
             
             // 2. write modio.json
             $this->io->writeln("Writing modio.json...");
@@ -112,7 +112,7 @@ class Install extends ManipulationCommand
             
             // 3. download and unpack the archive
             $this->io->writeln("Downloading mod...");
-            $this->downloadMod($mod, $modInstallDir);
+            //$this->downloadMod($mod, $modInstallDir);
             
             // 4. register the mod in user_profile.cfg
             $this->io->writeln("Registering mod...");
