@@ -11,6 +11,7 @@ use RuntimeException;
 use Symfony\Component\Console\Helper\Helper;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpFoundation\Response;
@@ -34,11 +35,18 @@ class Install extends ManipulationCommand
             mode: InputArgument::REQUIRED,
             description: 'mod ids (comma-separated)',
         );
+        $this->addOption(
+            name: 'meta-only',
+            mode: InputOption::VALUE_NONE,
+            description: 'do not download mod, only write metadata, images and register mod',
+        );
     }
     
     public function execute(InputInterface $input, OutputInterface $output): int
     {
         parent::execute($input, $output);
+        
+        $metaOnly = (bool) $input->getOption('meta-only');
         
         $idsRaw = strtolower($input->getArgument('ids'));
         $ids = array_map('intval', explode(',', $idsRaw));
@@ -59,7 +67,7 @@ class Install extends ManipulationCommand
         $this->userProfile = new UserProfile($this->getEnvVar('SR_SAVES_DIR'));
         
         foreach ($ids as $id) {
-            $this->installMod($id);
+            $this->installMod($id, metaOnly: $metaOnly);
         }
         
         if ($this->userProfile->hasPendingChanges) {
@@ -69,7 +77,7 @@ class Install extends ManipulationCommand
         return self::SUCCESS;
     }
 
-    private function installMod(mixed $id): void
+    private function installMod(mixed $id, bool $metaOnly = false): void
     {
         try {
             $this->io->section("Installing mod: #{$id}...");
@@ -111,8 +119,12 @@ class Install extends ManipulationCommand
             }
             
             // 3. download and unpack the archive
-            $this->io->writeln("Downloading mod...");
-            //$this->downloadMod($mod, $modInstallDir);
+            if ($metaOnly) {
+                $this->io->writeln("Meta only - skipped mod download");
+            } else {
+                $this->io->writeln("Downloading mod...");
+                $this->downloadMod($mod, $modInstallDir);
+            }
             
             // 4. register the mod in user_profile.cfg
             $this->io->writeln("Registering mod...");

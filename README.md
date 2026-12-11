@@ -79,6 +79,11 @@ sr mods:deploy tayga,ford --dry-run
 sr mods:install 6037943,5596560
 ```
 
+## Update mod metadata (from mod.io)
+```bash
+sr mods:install 6037943,5596560 --meta-only
+```
+
 ## Remove mods (from mod.io)
 ```bash
 sr mods:remove 6037943
