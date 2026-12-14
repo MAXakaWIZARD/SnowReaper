@@ -4,6 +4,20 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.10.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.9.0...v0.10.0) (2026-12-14)
+
+### Features
+
+* Add project logo and change console color scheme ([0ac919](https://github.com/MAXakaWIZARD/SnowReaper/commit/0ac919b3f5c1299d9d03872309f2aeb375edac15))
+* Implement mods:import command ([877a47](https://github.com/MAXakaWIZARD/SnowReaper/commit/877a47c34b3db81ed96258861edc51c3c2dcda60))
+
+### Bug Fixes
+
+* Add winrar args comments, also add auto-confirm switch (so the process never hangs) and ibck switch (so winrar runs minimized) ([4f379f](https://github.com/MAXakaWIZARD/SnowReaper/commit/4f379fdf7cb97e8d2034c2fc4c7452ec5a6231c9))
+
+
+---
+
 ## [0.9.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.8.0...v0.9.0) (2026-12-14)
 
 ### Features
