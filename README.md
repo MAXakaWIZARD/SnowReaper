@@ -85,7 +85,7 @@ sr mods:deploy tayga -v
 sr mods:deploy tayga --dry-run
 ```
 ```bash
-sr mods:deploy tayga,ford --dry-run
+sr mods:deploy tayga,ford -v --dry-run
 ```
 
 ## Install mods (from mod.io)

@@ -68,6 +68,13 @@ final class ConsoleCest extends AbstractCest
                 ]
             ],
             [
+                'cmd' => 'sr mods:deploy 6037943 -v --dry-run',
+                'output' => [
+                    'Deploying mods with filter: 6037943 (DRY RUN)',
+                    'About to execute',
+                ]
+            ],
+            [
                 'cmd' => 'sr save:info',
                 'output' => [
                     'Save info on slot 1:',

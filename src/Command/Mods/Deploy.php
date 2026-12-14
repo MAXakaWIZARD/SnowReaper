@@ -13,7 +13,16 @@ use Symfony\Component\Process\Process;
 
 class Deploy extends ManipulationCommand
 {
-    protected string $description = 'Deploy mods';
+    protected string $description = 'Deploy mods (from custom to installed)';
+    
+    private int $totalCount;
+    private int $matchedCount;
+    private int $updatedCount;
+    private int $failedCount;
+    private bool $dryRun;
+    private string $winrarBin;
+    private string $modsDeployDir;
+    private string $modsSourceDir;
 
     protected function configure(): void
     {
@@ -28,7 +37,7 @@ class Deploy extends ManipulationCommand
         $this->addOption(
             name: 'dry-run',
             mode: InputOption::VALUE_NONE,
-            description: 'execute dry run - do not archive anything',
+            description: 'execute dry run - do write anything',
         );
     }
 
@@ -36,35 +45,36 @@ class Deploy extends ManipulationCommand
     {
         parent::execute($input, $output);
 
-        $dryRun = (bool) $input->getOption('dry-run');
+        $this->dryRun = (bool)$input->getOption('dry-run');
 
-        if (!$this->isWindows() && !$dryRun) {
-            $this->io->error('Deploy mods is supposed to be run under Windows');
-            return self::FAILURE;
+        if (!$this->isWindows() && !$this->dryRun) {
+            return $this->failWithError('Deploy mods is supposed to be run under Windows');
         }
 
         try {
-            $winrarBin = $this->getEnvVar('SR_WINRAR_BIN');
-            $modsDeployDir = $this->getEnvVar('SR_MODS_DEPLOY_DIR');
+            $this->winrarBin = $this->getEnvVar('SR_WINRAR_BIN');
+            $this->modsDeployDir = realpath($this->getEnvVar('SR_MODS_DEPLOY_DIR'));
+            $this->modsSourceDir = realpath($this->getEnvVar('SR_MODS_SOURCE_DIR'));
         } catch (\Exception $e) {
-            $this->io->error($e->getMessage());
-            return self::FAILURE;
+            return $this->failWithError($e->getMessage());
         }
 
-        if (!is_file($winrarBin)) {
-            $this->io->error("WinRAR binary not found: $winrarBin");
-            return self::FAILURE;
+        if (!is_file($this->winrarBin)) {
+            return $this->failWithError("WinRAR binary not found: {$this->winrarBin}");
         }
 
-        if (!is_dir($modsDeployDir)) {
-            $this->io->error("Mods deploy directory not found: $modsDeployDir");
-            return self::FAILURE;
+        if ($this->modsDeployDir === false || !is_dir($this->modsDeployDir)) {
+            return $this->failWithError("Mods deploy directory not found: $this->modsDeployDir");
+        }
+        
+        if ($this->modsSourceDir === false || !is_dir($this->modsSourceDir)) {
+            return $this->failWithError("Mods source directory not found: $this->modsSourceDir");
         }
 
-        $totalCount = 0;
-        $matchedCount = 0;
-        $updatedCount = 0;
-        $failedCount = 0;
+        $this->totalCount = 0;
+        $this->matchedCount = 0;
+        $this->updatedCount = 0;
+        $this->failedCount = 0;
 
         $filter = strtolower($input->getArgument('filter'));
         $filters = array_map('trim', explode(',', $filter));
@@ -73,72 +83,76 @@ class Deploy extends ManipulationCommand
             '%s%s%s',
             'Deploying mods',
             $filter ? " with filter: $filter" : '',
-            $dryRun ? ' (DRY RUN)' : '',
+            $this->dryRun ? ' (DRY RUN)' : '',
         ));
 
-        $mods = $this->getMods($this->getEnvVar('SR_MODS_SOURCE_DIR'));
+        $mods = $this->getMods($this->modsSourceDir);
         foreach ($mods as $mod) {
-            $totalCount++;
-
-            if (!$this->isMatching($mod, $filters)) {
-                continue;
-            }
-
-            $matchedCount++;
-
-            $lines = [
-                "ID:    {$mod->id}",
-                "Title: {$mod->title}",
-                "Dir:   {$mod->dirName}",
-                "Pak:   {$mod->pakName}.pak",
-            ];
-            $this->io->section(implode("\n", $lines));
-
-            $targetPakFilePath = $modsDeployDir . DIRECTORY_SEPARATOR . $mod->id . DIRECTORY_SEPARATOR . $mod->pakName . '.pak';
-            if (!file_exists($targetPakFilePath)) {
-                $failedCount++;
-                $this->io->error("Target pak file not found: $targetPakFilePath");
-                continue;
-            }
-
-            $cmd = [
-                $winrarBin,
-                'u',
-                '-r',
-                '-ep1',
-                $targetPakFilePath,
-                $mod->pakDirPath . DIRECTORY_SEPARATOR . '*',
-            ];
-
-            $process = new Process(
-                command: $cmd,
-                timeout: 5 * 60
-            );
-
-            if ($this->io->isVerbose()) {
-                $this->io->outlineBlock($process->getCommandLine(), 'About to execute');
-            }
-
-            if (!$dryRun) {
-                $process->run();
-            }
-
-            if ($process->isSuccessful() || $dryRun) {
-                $updatedCount++;
-                $this->io->success("Done");
-            } else {
-                $failedCount++;
-                $this->io->error("Failed: {$process->getErrorOutput()}");
+            $this->totalCount++;
+            
+            if ($this->isMatching($mod, $filters)) {
+                $this->matchedCount++;
+                $this->deploy($mod);
             }
         }
 
         $this->io->title('Results');
-        $this->io->writeln("Total: $totalCount");
-        $this->io->writeln("Matched: $matchedCount");
-        $this->io->writeln("Updated: $updatedCount");
-        $this->io->writeln("Failed: $failedCount");
+        $this->io->writeln("Total: $this->totalCount");
+        $this->io->writeln("Matched: $this->matchedCount");
+        $this->io->writeln("Updated: $this->updatedCount");
+        $this->io->writeln("Failed: $this->failedCount");
 
         return self::SUCCESS;
+    }
+    
+    protected function deploy(Mod $mod): void
+    {
+        $lines = [
+            "ID:    {$mod->id}",
+            "Title: {$mod->title}",
+            "Dir:   {$mod->dirName}",
+            "Pak:   {$mod->pakName}.pak",
+        ];
+        $this->io->section(implode(PHP_EOL, $lines));
+
+        $targetPakFilePath = $this->modsDeployDir
+            . DIRECTORY_SEPARATOR . $mod->id
+            . DIRECTORY_SEPARATOR . $mod->pakName . '.pak';
+        if (!file_exists($targetPakFilePath)) {
+            $this->failedCount++;
+            $this->io->error("Target pak file not found: $targetPakFilePath");
+            return;
+        }
+
+        $cmd = [
+            $this->winrarBin,
+            'u',
+            '-r',
+            '-ep1',
+            $targetPakFilePath,
+            $mod->pakDirPath . DIRECTORY_SEPARATOR . '*',
+        ];
+
+        $process = new Process(
+            command: $cmd,
+            timeout: 5 * 60
+        );
+
+        if ($this->io->isVerbose()) {
+            $this->io->outlineBlock($process->getCommandLine(), 'About to execute');
+        }
+
+        if (!$this->dryRun) {
+            $process->run();
+        }
+
+        if ($process->isSuccessful() || $this->dryRun) {
+            $this->updatedCount++;
+            $this->io->success("Done");
+        } else {
+            $this->failedCount++;
+            $this->io->error("Failed: {$process->getErrorOutput()}");
+        }    
     }
 
     protected function isMatching(Mod $mod, array $filters): bool
