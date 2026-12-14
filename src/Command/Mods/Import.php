@@ -128,11 +128,24 @@ class Import extends ManipulationCommand
             return;
         }
         
+        $existingMod = $this->searchMod($this->modsSourceDir, $mod->id);
+        if ($existingMod) {
+            $this->io->info("This mod is already imported in the following dir: {$existingMod->dirName}");
+            if (
+                !$this->io->confirm("Proceed with duplication?")
+            ) {
+                $this->skippedCount++;
+                $this->io->note('Skipped');
+                return;
+            }
+        }
+        
         $modTargetDir = $this->modsSourceDir . DIRECTORY_SEPARATOR . $mod->importDirName;
         $this->io->writeln("Importing to: {$modTargetDir}");
         if (is_dir($modTargetDir)) {
+            $this->io->info("This mod is already imported in the following dir: {$mod->importDirName}");
             if (
-                !$this->io->confirm('This mod is already imported. Rewrite?')
+                !$this->io->confirm('Rewrite?')
             ) {
                 $this->skippedCount++;
                 $this->io->note('Skipped');

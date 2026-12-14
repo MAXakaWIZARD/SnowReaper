@@ -27,6 +27,22 @@ abstract class ManipulationCommand extends AbstractCommand
         
         return $mods;
     }
+    
+    // searches for installed mod
+    protected function searchMod(string $sourceDir, int $id): ?Mod
+    {
+        $dirs = new Finder()
+            ->directories()
+            ->in($sourceDir)
+            ->name([
+                (string) $id,
+                "{$id}_*",
+            ])
+            ->depth(0);
+        foreach ($dirs as $dir) {
+            return Mod::fromDir($dir);
+        }
+    }
 
     protected function isMatching(Mod $mod, array $filters): bool
     {
