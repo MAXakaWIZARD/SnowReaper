@@ -75,6 +75,15 @@ final class ConsoleCest extends AbstractCest
                 ]
             ],
             [
+                'cmd' => 'sr mods:import 6037943 -n -v --dry-run',
+                'output' => [
+                    'Importing mods with filter: 6037943 (DRY RUN)',
+                    'About to execute',
+                    'About to delete',
+                    'About to copy',
+                ]
+            ],
+            [
                 'cmd' => 'sr save:info',
                 'output' => [
                     'Save info on slot 1:',

@@ -47,6 +47,20 @@ class Mod
         }
     }
     
+    // returns target import dir name, like 123_johndoe_kenworth_963
+    public string $importDirName {
+        get {
+            return implode(
+                '_', 
+                [
+                    $this->id, 
+                    $this->username, 
+                    str_replace([' '], '_', $this->pakName),
+                ]
+            );
+        }
+    }
+    
     private(set) string $pakName = '' {
         get {
             return $this->pakName;

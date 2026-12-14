@@ -110,8 +110,8 @@ class Install extends ManipulationCommand
             
             $modInstallDir = realpath($modInstallDir);
             
-            if (!is_writable($modInstallDir)) {
-                throw new RuntimeException('Dir is not writable: ' . $modInstallDir);
+            if ($modInstallDir === false || !is_writable($modInstallDir)) {
+                throw new RuntimeException('Dir not exists or is not writable: ' . $modInstallDir);
             }
             
             // 1. download thumbs

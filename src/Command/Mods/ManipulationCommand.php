@@ -27,4 +27,23 @@ abstract class ManipulationCommand extends AbstractCommand
         
         return $mods;
     }
+
+    protected function isMatching(Mod $mod, array $filters): bool
+    {
+        if (empty($filters)) {
+            return true;
+        }
+
+        foreach ($filters as $filter) {
+            if (
+                str_contains(strtolower($mod->dirName), $filter)
+                || str_contains(strtolower($mod->title), $filter)
+                || str_contains(strtolower($mod->pakName), $filter)
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

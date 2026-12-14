@@ -200,7 +200,8 @@ Available commands:
   help                           Display help for a command
   list                           List commands
  mods
-  mods:deploy                    [mods:d] Deploy mods
+  mods:deploy                    [mods:d] Deploy mods (from custom to installed)
+  mods:import                    [mods:im] Import mods (from installed to custom)
   mods:info                      Display mod(s) info
   mods:install                   [mods:i] Install mod(s)
   mods:list:custom               [mods:lc] List custom mods
