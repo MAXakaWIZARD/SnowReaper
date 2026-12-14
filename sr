@@ -7,14 +7,11 @@ use App\Command\Mods\Deploy;
 use App\Command\Mods\Import;
 use App\Command\Mods\Info as ModsInfo;
 use App\Command\Mods\Install;
+use App\Command\Mods\ListCustom;
 use App\Command\Mods\ListDiff;
 use App\Command\Mods\ListInstalled;
-use App\Command\Mods\ListCustom;
 use App\Command\Mods\Remove;
 use App\Command\Save\AddMoney;
-use App\Command\Save\HardOff;
-use App\Command\Save\HardOn;
-use App\Command\Save\Info as SaveInfo;
 use App\Command\Save\GarageAutoRefuelOff;
 use App\Command\Save\GarageAutoRefuelOn;
 use App\Command\Save\GarageAutoRepairOff;
@@ -22,28 +19,21 @@ use App\Command\Save\GarageAutoRepairOn;
 use App\Command\Save\GasStationsRefuelFree;
 use App\Command\Save\GasStationsRefuelOff;
 use App\Command\Save\GasStationsRefuelOn;
-use Symfony\Component\Console\Application;
+use App\Command\Save\HardOff;
+use App\Command\Save\HardOn;
+use App\Command\Save\Info as SaveInfo;
+use App\Console;
 use Symfony\Component\Dotenv\Dotenv;
-use Symfony\Component\Process\Process;
 
 error_reporting(E_ALL);
 ini_set('display_errors', '1');
 ini_set("log_errors", '1');
 
-$basePath = realpath(dirname(__FILE__));
+require_once __DIR__ . '/vendor/autoload.php';
 
-require_once "$basePath/vendor/autoload.php";
+(new Dotenv)->bootEnv(__DIR__ . '/.env');
 
-(new Dotenv)->bootEnv("$basePath/.env");
-
-$app = new Application('SnowReaper');
-
-$process = new Process(['git', 'describe', '--tags'], $basePath);
-$process->run();
-if ($process->isSuccessful()) {
-    $version = trim($process->getOutput());
-    $app->setVersion($version);
-}
+$app = new Console;
 
 $app->addCommands([
     new AddMoney('save:add-money'),

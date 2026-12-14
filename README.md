@@ -1,15 +1,18 @@
 # SnowReaper
 Snowrunner save manipulation and mods deployment tool
 
+![SnowReaper logo](logo.png)
+
 ## Features
-* save info
+* show save info
 * add money
 * enable/disable hard mode
 * enable/disable garage auto refueling and repairs
 * enable/disable refueling at gas stations
-* custom mods listing/deployment
+* custom mods listing/deployment/import
 * installed mods listing
 * mod.io mods installation/removal
+* installed/custom mods comparison
 
 ## Env
 * PHP 8.5 + ext-zip, ext-json
