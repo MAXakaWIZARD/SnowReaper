@@ -4,6 +4,16 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.11.1](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.11.0...v0.11.1) (2026-12-14)
+
+### Bug Fixes
+
+* Add source/target dir display during import ([6260f7](https://github.com/MAXakaWIZARD/SnowReaper/commit/6260f72d3c244f6ccfe27bb04d6064ef62cc9d6d))
+* Improve duplicate mods detection during import ([880165](https://github.com/MAXakaWIZARD/SnowReaper/commit/880165ab6e1b126f20444f532f0d8e4b1928b0e2), [3764f2](https://github.com/MAXakaWIZARD/SnowReaper/commit/3764f254a10b65d0bffffd0ebde4ec4ea1fd4cee))
+
+
+---
+
 ## [0.11.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.10.0...v0.11.0) (2026-12-14)
 
 ### Features
