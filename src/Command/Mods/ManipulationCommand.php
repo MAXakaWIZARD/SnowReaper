@@ -13,12 +13,9 @@ abstract class ManipulationCommand extends AbstractCommand
     /** 
       @return Mod[] 
      */
-    protected function getMods(string $sourceDir = ''): array
+    protected function getMods(string $sourceDir): array
     {
         $mods = [];
-        if (!$sourceDir) {
-            $sourceDir = $this->getEnvVar('SR_MODS_SOURCE_DIR');
-        }
         
         $dirs = new Finder()
             ->directories()

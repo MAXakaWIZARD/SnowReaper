@@ -27,7 +27,7 @@ class ListCustom extends ManipulationCommand
         
         $table->setHeaders(['ID', 'User', 'Dir', 'Pak', 'Title', 'Ver']);
         
-        foreach ($this->getMods() as $mod) {
+        foreach ($this->getMods($this->getEnvVar('SR_MODS_SOURCE_DIR')) as $mod) {
             $table->addRow([
                 $mod->id, 
                 $mod->username, 

@@ -12,7 +12,7 @@ Snowrunner save manipulation and mods deployment tool
 * mod.io mods installation/removal
 
 ## Env
-* PHP 8.5
+* PHP 8.5 + ext-zip, ext-curl
 * Symfony 8.2
 * Windows 7+
 * WinRAR (for mods deployment)
@@ -33,7 +33,7 @@ Snowrunner save manipulation and mods deployment tool
 
 ## List custom mods
 ```bash
-sr mods:list
+sr mods:lc
 ```
 ```bash
 sr mods:list:custom
@@ -41,7 +41,18 @@ sr mods:list:custom
 
 ## List installed mods
 ```bash
+sr mods:li
+```
+```bash
 sr mods:list:installed
+```
+
+## Compare installed and custom mods
+```bash
+sr mods:ld
+```
+```bash
+sr mods:list:diff
 ```
 
 ## Display mods info (from mod.io)
@@ -167,7 +178,7 @@ codecept run
 
 ## Complete commands list
 ```
-SnowReaper v0.5.0-8-g6c5ecad
+SnowReaper v0.7.0-4-ge9402cb
 
 Usage:
   command [options] [arguments]
@@ -190,6 +201,7 @@ Available commands:
   mods:info                      Display mod(s) info
   mods:install                   [mods:i] Install mod(s)
   mods:list:custom               [mods:lc] List custom mods
+  mods:list:diff                 [mods:ld] Compare installed and custom mods
   mods:list:installed            [mods:li] List installed mods
   mods:remove                    [mods:rm] Remove mod(s)
  save

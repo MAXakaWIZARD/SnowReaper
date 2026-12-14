@@ -6,6 +6,7 @@ declare(strict_types = 1);
 use App\Command\Mods\Deploy;
 use App\Command\Mods\Info as ModsInfo;
 use App\Command\Mods\Install;
+use App\Command\Mods\ListDiff;
 use App\Command\Mods\ListInstalled;
 use App\Command\Mods\ListCustom;
 use App\Command\Mods\Remove;
@@ -58,6 +59,7 @@ $app->addCommands([
     new Deploy('mods:deploy|mods:d'),
     new ListCustom('mods:list:custom|mods:lc'),
     new ListInstalled('mods:list:installed|mods:li'),
+    new ListDiff('mods:list:diff|mods:ld'),
     new ModsInfo('mods:info'),
     new Install('mods:install|mods:i'),
     new Remove('mods:remove|mods:rm'),

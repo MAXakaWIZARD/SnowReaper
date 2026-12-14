@@ -76,7 +76,7 @@ class Deploy extends ManipulationCommand
             $dryRun ? ' (DRY RUN)' : '',
         ));
 
-        $mods = $this->getMods();
+        $mods = $this->getMods($this->getEnvVar('SR_MODS_SOURCE_DIR'));
         foreach ($mods as $mod) {
             $totalCount++;
 

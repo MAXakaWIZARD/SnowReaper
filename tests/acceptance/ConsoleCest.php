@@ -38,6 +38,12 @@ final class ConsoleCest extends AbstractCest
                 ]
             ],
             [
+                'cmd' => 'sr mods:list:diff',
+                'output' => [
+                    'Comparing installed and custom mods',
+                ]
+            ],
+            [
                 'cmd' => 'sr mods:info 6037943',
                 'output' => [
                     'Mod info for: 6037943',
