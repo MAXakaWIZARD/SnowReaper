@@ -30,6 +30,13 @@ class Info extends ManipulationCommand
     {
         parent::execute($input, $output);
         
+        try {
+            $modsDeployDir = $this->getEnvVar('SR_MODS_DEPLOY_DIR');
+            $modsSourceDir = $this->getEnvVar('SR_MODS_SOURCE_DIR');
+        } catch (\Exception $e) {
+            return $this->failWithError($e->getMessage());
+        }
+        
         $idsRaw = strtolower($input->getArgument('ids'));
         $ids = array_map('intval', explode(',', $idsRaw));
         
@@ -37,15 +44,6 @@ class Info extends ManipulationCommand
         
         $token = $this->getEnvVar('SR_MODIO_TOKEN');
         $modio = new Modio($token, loggingEnabled: $this->output->isDebug());
-        
-        $modsFetched = 0;
-        $table = new Table($output);
-
-        $idStyle = new TableStyle();
-        $idStyle->setPadType(STR_PAD_LEFT);
-        $table->setColumnStyle(0, $idStyle);
-        
-        $table->setHeaders(['ID', 'Title', 'User', 'Ver', 'Added', 'Updated']);
         
         foreach ($ids as $id) {
             try {
@@ -55,21 +53,40 @@ class Info extends ManipulationCommand
                 continue;
             }
             
-            $modsFetched++;
-            
-            $table->addRow([
+            $row = [
                 $mod->id, 
                 $mod->title,
                 $mod->username,
                 $mod->version,
                 $mod->dateAdded,
                 $mod->dateUpdated,
-            ]);
+            ];
+            
+            $installedMod = $this->searchMod($modsDeployDir, $mod->id);
+            $row[] = $installedMod ? $installedMod->version : 'no';
+            
+            $customMod = $this->searchMod($modsSourceDir, $mod->id);
+            $row[] = $customMod ? $customMod->dirName : '';
+            $row[] = $customMod ? $customMod->pakName : '';
+            
+            $rows[] = $row;
         }
         
-        if ($modsFetched > 0) {
-            $table->render();    
+        if (empty($rows)) {
+            $this->io->writeln("No mods found");
+            return self::SUCCESS;
         }
+        
+        $table = new Table($output);
+
+        $idStyle = new TableStyle();
+        $idStyle->setPadType(STR_PAD_LEFT);
+        $table->setColumnStyle(0, $idStyle);
+        
+        $table->setHeaders(['ID', 'Title', 'User', 'Ver', 'Added', 'Updated', 'Installed', 'Custom dir', 'Pak']);
+        $table->setRows($rows);
+        
+        $table->render();
         
         return self::SUCCESS;
     }
