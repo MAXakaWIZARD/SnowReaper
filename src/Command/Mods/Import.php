@@ -138,11 +138,11 @@ class Import extends ManipulationCommand
                 $this->io->note('Skipped');
                 return;
             }
-        } else {
+        } elseif (!$this->dryRun) {
             $this->fs->mkdir($modTargetDir);
         }
         
-        if (!is_writable($modTargetDir)) {
+        if (!$this->dryRun && !is_writable($modTargetDir)) {
             $this->failedCount++;
             $this->io->error("Dir not exists or is not writable: $modTargetDir");
             return;
