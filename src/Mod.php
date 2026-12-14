@@ -17,6 +17,12 @@ class Mod
         }
     }
     
+    private(set) string $nameId {
+        get {
+            return $this->nameId;
+        }
+    }
+    
     private(set) string $title {
         get {
             return $this->title;
@@ -54,8 +60,8 @@ class Mod
                 '_', 
                 [
                     $this->id, 
-                    $this->username, 
-                    str_replace([' '], '_', $this->pakName),
+                    strtolower($this->username), 
+                    strtolower(str_replace(['-'], '_', $this->nameId)),
                 ]
             );
         }
@@ -167,6 +173,7 @@ class Mod
         
         $mod->id = (int) $meta->id;
         $mod->title = $meta->name;
+        $mod->nameId = $meta->name_id;
         $mod->username = $meta->submitted_by->username ?? '';
         
         $mod->version = $meta->modfile->version ?? '';
