@@ -71,7 +71,9 @@ class Remove extends ManipulationCommand
                     // deletion will silently fail if dir not exists
                     $this->fs->remove($modInstallDir);
                 } catch (IOExceptionInterface $e) {
-                    throw new RuntimeException("Failed to delete the directory {$modInstallDir} Error: {$e->getMessage()}");
+                    throw new RuntimeException(
+                        "Failed to delete the directory {$modInstallDir} Error: {$e->getMessage()}"
+                    );
                 }    
             }
             

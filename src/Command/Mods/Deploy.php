@@ -126,9 +126,11 @@ class Deploy extends ManipulationCommand
 
         $cmd = [
             $this->winrarBin,
-            'u',     // Command: Update files in the archive (adds new files and overwrites older ones, leaving untouched files inside)
+            'u',     // Command: Update files in the archive
+                     //          (adds new files and overwrites older ones, leaving untouched files inside)
             '-r',    // Switch: Recurse subdirectories (includes all nested folders and files inside the source path)
-            '-ep1',  // Switch: Exclude base directory from names (strips $mod->pakDirPath so its contents sit at the archive root)
+            '-ep1',  // Switch: Exclude base directory from names
+                     //         (strips $mod->pakDirPath so its contents sit at the archive root)
             '-ibck', // Switch: Iconize / run WinRAR minimized in the system tray (background)
             '-y',    // Switch: Assume "Yes" on all interactive queries so the hidden process never hangs
             $targetPakFilePath,
