@@ -114,10 +114,11 @@ class Import extends ManipulationCommand
     protected function import(Mod $mod): void
     {
         $lines = [
-            "ID:    {$mod->id}",
-            "Title: {$mod->title}",
-            "Dir:   {$mod->dirName}",
-            "Pak:   {$mod->pakName}.pak",
+            "ID:         {$mod->id}",
+            "Title:      {$mod->title}",
+            "Source dir: {$mod->dirName}",
+            "Target dir: {$mod->importDirName}",
+            "Pak:        {$mod->pakName}.pak",
         ];
         $this->io->section(implode(PHP_EOL, $lines));
         
