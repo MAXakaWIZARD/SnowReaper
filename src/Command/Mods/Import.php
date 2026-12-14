@@ -129,8 +129,8 @@ class Import extends ManipulationCommand
         }
         
         $existingMod = $this->searchMod($this->modsSourceDir, $mod->id);
-        if ($existingMod) {
-            $this->io->info("This mod is already imported in the following dir: {$existingMod->dirName}");
+        if ($existingMod && $existingMod->dirName !== $mod->dirName) {
+            $this->io->info("This mod is already imported in the different dir: {$existingMod->dirName}");
             if (
                 !$this->io->confirm("Proceed with duplication?")
             ) {
