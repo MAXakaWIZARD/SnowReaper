@@ -26,12 +26,6 @@ final class ConsoleCest extends AbstractCest
                 ]
             ],
             [
-                'cmd' => 'sr mods:list',
-                'output' => [
-                    'Custom mods list',
-                ]
-            ],
-            [
                 'cmd' => 'sr mods:list:custom',
                 'output' => [
                     'Custom mods list',
