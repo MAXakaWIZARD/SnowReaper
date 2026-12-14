@@ -54,6 +54,9 @@ sr mods:ld
 ```bash
 sr mods:list:diff
 ```
+```bash
+sr mods:list:diff --diffs-only
+```
 
 ## Display mods info (from mod.io)
 ```bash
