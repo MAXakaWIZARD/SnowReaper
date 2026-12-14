@@ -62,7 +62,11 @@ class Install extends ManipulationCommand
         $this->client = HttpClient::create();
         
         $token = $this->getEnvVar('SR_MODIO_TOKEN');
-        $this->modio = new Modio($token, loggingEnabled: $this->output->isDebug());
+        $this->modio = new Modio(
+            $token, 
+            installDir: $this->installDir,
+            loggingEnabled: $this->output->isDebug(),
+        );
         
         $this->userProfile = new UserProfile($this->getEnvVar('SR_SAVES_DIR'));
         
@@ -71,7 +75,9 @@ class Install extends ManipulationCommand
         }
         
         if ($this->userProfile->hasPendingChanges) {
+            $this->io->section("Saving changes to user profile...");
             $this->userProfile->write();
+            $this->io->success("Done");
         }
         
         return self::SUCCESS;
@@ -84,9 +90,18 @@ class Install extends ManipulationCommand
             
             $mod = $this->modio->getModInfo($id);
             
-            $this->io->writeln("Fetched mod info: #{$id} {$mod->title}");
+            $this->io->writeln("Fetched mod info: #{$mod->id} {$mod->title}");
             
-            $modInstallDir = $this->installDir . DS . $mod->id;
+            if (
+                $this->modio->isInstalled($mod->id)
+                && !$this->io->confirm('This mod in already installed. Rewrite?')
+            ) {
+                $this->io->note('Skipped');
+                return;
+            }
+            
+            $modInstallDir = $this->modio->getInstallDir($mod->id);
+            
             $this->io->writeln("Installing to: {$modInstallDir}");
             
             if (!is_dir($modInstallDir)) {

@@ -4,22 +4,27 @@ declare(strict_types=1);
 
 namespace App;
 
+use RuntimeException;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
-use Symfony\Contracts\HttpClient\ResponseInterface;
 
 class ModIo
 {
     private const int GAME_ID = 306;
     
     private ?HttpClientInterface $client = null;
-    private string $token = '';
-    private bool $loggingEnabled = false;
+    private string $token;
+    private string $installDir;
+    private bool $loggingEnabled;
     
-    public function __construct(string $token, bool $loggingEnabled = false)
-    {
+    public function __construct(
+        string $token,
+        string $installDir = '',
+        bool $loggingEnabled = false
+    ) {
         $this->token = $token;
+        $this->installDir = $installDir;
         $this->loggingEnabled = $loggingEnabled;
     }
     
@@ -65,5 +70,21 @@ class ModIo
         }
         
         return $mod;
+    }
+
+    public function getInstallDir(int $id): string
+    {
+        return $this->installDir . DIRECTORY_SEPARATOR . $id;
+    }
+
+    public function isInstalled(int $id): bool
+    {
+        if (!$this->installDir || !is_dir($this->installDir)) {
+            throw new RuntimeException('Install directory does not exist');
+        }
+        
+        $metaPath = $this->getInstallDir($id) . DIRECTORY_SEPARATOR . 'modio.json';
+        
+        return file_exists($metaPath);
     }
 }
