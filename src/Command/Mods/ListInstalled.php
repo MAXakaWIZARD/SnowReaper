@@ -33,7 +33,7 @@ class ListInstalled extends ManipulationCommand
                 $mod->username, 
                 $mod->pakName, 
                 $mod->title,
-                $mod->version,
+                $mod->versionShort,
             ]);
         }
         

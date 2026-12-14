@@ -29,6 +29,12 @@ class Mod
         }
     }
     
+    public string $versionShort {
+        get {
+            return explode(' ', $this->version)[0];
+        }
+    }
+    
     private(set) string $username {
         get {
             return $this->username;

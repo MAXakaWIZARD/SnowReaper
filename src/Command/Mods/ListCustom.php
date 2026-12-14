@@ -25,7 +25,7 @@ class ListCustom extends ManipulationCommand
         $idStyle->setPadType(STR_PAD_LEFT);
         $table->setColumnStyle(0, $idStyle);
         
-        $table->setHeaders(['ID', 'User', 'Dir', 'Pak', 'Pak dir path', 'Title', 'Ver']);
+        $table->setHeaders(['ID', 'User', 'Dir', 'Pak', 'Title', 'Ver']);
         
         foreach ($this->getMods() as $mod) {
             $table->addRow([
@@ -33,9 +33,8 @@ class ListCustom extends ManipulationCommand
                 $mod->username, 
                 $mod->dirName, 
                 $mod->pakName, 
-                $mod->pakDirPath,
                 $mod->title,
-                $mod->version,
+                $mod->versionShort,
             ]);
         }
         
