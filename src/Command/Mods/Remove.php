@@ -4,19 +4,13 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
-use App\Mod;
-use App\ModIo;
 use App\UserProfile;
 use RuntimeException;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\HttpClient\HttpClient;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
-use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
-use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Filesystem\Exception\IOExceptionInterface;
+use Symfony\Component\Filesystem\Filesystem;
 
 class Remove extends ManipulationCommand
 {
@@ -76,7 +70,7 @@ class Remove extends ManipulationCommand
             }
             
             try {
-                // deletetion will silently fail if dir not exists
+                // deletion will silently fail if dir not exists
                 $fs = new Filesystem();
                 $fs->remove($modInstallDir);
             } catch (IOExceptionInterface $e) {
