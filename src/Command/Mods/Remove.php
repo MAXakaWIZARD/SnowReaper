@@ -10,7 +10,6 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Filesystem\Exception\IOExceptionInterface;
-use Symfony\Component\Filesystem\Filesystem;
 
 class Remove extends ManipulationCommand
 {
@@ -67,14 +66,13 @@ class Remove extends ManipulationCommand
             if (!is_dir($modInstallDir)) {
                 // even if dir not exists, mod still might be registered in user profile, so do not abort execution
                 $this->io->warning("Mod #{$id} is not installed. Dir not exists: {$modInstallDir}");
-            }
-            
-            try {
-                // deletion will silently fail if dir not exists
-                $fs = new Filesystem();
-                $fs->remove($modInstallDir);
-            } catch (IOExceptionInterface $e) {
-                throw new RuntimeException("Failed to delete the directory {$modInstallDir} Error: {$e->getMessage()}");
+            } else {
+                try {
+                    // deletion will silently fail if dir not exists
+                    $this->fs->remove($modInstallDir);
+                } catch (IOExceptionInterface $e) {
+                    throw new RuntimeException("Failed to delete the directory {$modInstallDir} Error: {$e->getMessage()}");
+                }    
             }
             
             $this->userProfile->unregisterMod($id);

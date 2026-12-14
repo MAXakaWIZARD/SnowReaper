@@ -9,6 +9,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\Filesystem\Filesystem;
 
 abstract class AbstractCommand extends Command
 {
@@ -17,6 +18,8 @@ abstract class AbstractCommand extends Command
     protected SymfonyStyle $io;
     protected InputInterface $input;
     protected OutputInterface $output;
+    
+    protected Filesystem $fs;
     
     protected function configure(): void
     {
@@ -34,6 +37,8 @@ abstract class AbstractCommand extends Command
         $this->input = $input;
         $this->output = $output;
         $this->io = new SymfonyStyle($input, $output);
+        
+        $this->fs = new Filesystem();
 
         return Command::SUCCESS;
     }
