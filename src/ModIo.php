@@ -66,7 +66,7 @@ class ModIo
         $mod = Mod::fromJson($response->getContent());
         
         if ($this->loggingEnabled) {
-            $mod->writeMeta(BASE_PATH . "/tmp/{$id}.json");
+            $mod->writeMeta("../tmp/{$id}.json");
         }
         
         return $mod;

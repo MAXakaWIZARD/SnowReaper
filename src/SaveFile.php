@@ -47,7 +47,7 @@ class SaveFile
     
     public string $filePath {
         get {
-            return $this->dir . DS . $this->fileName;
+            return $this->dir . DIRECTORY_SEPARATOR . $this->fileName;
         }
     }
     

@@ -117,19 +117,19 @@ class Install extends ManipulationCommand
             // 1. download thumbs
             $this->io->writeln("Downloading images...");
             
-            $thumbPath = $modInstallDir . DS . 'thumb_320x180.png';
+            $thumbPath = $modInstallDir . DIRECTORY_SEPARATOR . 'thumb_320x180.png';
             $response = $this->client->request('GET', $mod->logo320Url);
             file_put_contents($thumbPath, $response->getContent());
             $mod->logo320Url = 'file:///' . $thumbPath;
             
-            $thumbPath = $modInstallDir . DS . 'thumb_640x360.png';
+            $thumbPath = $modInstallDir . DIRECTORY_SEPARATOR . 'thumb_640x360.png';
             $response = $this->client->request('GET', $mod->logo640Url);
             file_put_contents($thumbPath, $response->getContent());
             $mod->logo640Url = 'file:///' . $thumbPath;
             
             // 2. write modio.json
             $this->io->writeln("Writing modio.json...");
-            if (!$mod->writeMeta($modInstallDir . DS . 'modio.json')) {
+            if (!$mod->writeMeta($modInstallDir . DIRECTORY_SEPARATOR . 'modio.json')) {
                 throw new RuntimeException('Failed to write meta: ' . $modInstallDir);
             }
             
@@ -198,7 +198,7 @@ class Install extends ManipulationCommand
             );
         }
         
-        $destinationPath = $dirPath . DS . $mod->downloadFilename;
+        $destinationPath = $dirPath . DIRECTORY_SEPARATOR . $mod->downloadFilename;
         $tempPath = $destinationPath . '.part';
         
         @unlink($destinationPath);

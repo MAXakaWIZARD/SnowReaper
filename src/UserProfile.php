@@ -19,7 +19,7 @@ class UserProfile
     
     private string $filePath {
         get {
-            return $this->dir . DS . 'user_profile.cfg';
+            return $this->dir . DIRECTORY_SEPARATOR . 'user_profile.cfg';
         }
     }
     

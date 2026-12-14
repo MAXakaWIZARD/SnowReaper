@@ -68,7 +68,7 @@ class Remove extends ManipulationCommand
         try {
             $this->io->section("Removing mod: #{$id}...");
             
-            $modInstallDir = $this->installDir . DS . $id;
+            $modInstallDir = $this->installDir . DIRECTORY_SEPARATOR . $id;
             
             if (!is_dir($modInstallDir)) {
                 // even if dir not exists, mod still might be registered in user profile, so do not abort execution

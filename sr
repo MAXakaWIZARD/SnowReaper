@@ -28,16 +28,15 @@ error_reporting(E_ALL);
 ini_set('display_errors', '1');
 ini_set("log_errors", '1');
 
-const DS = DIRECTORY_SEPARATOR;
-define('BASE_PATH', realpath(dirname(__FILE__)));
+$basePath = realpath(dirname(__FILE__));
 
-require_once BASE_PATH . '/vendor/autoload.php';
+require_once "$basePath/vendor/autoload.php";
 
-(new Dotenv)->bootEnv(BASE_PATH . '/.env');
+(new Dotenv)->bootEnv("$basePath/.env");
 
 $app = new Application('SnowReaper');
 
-$process = new Process(['git', 'describe', '--tags'], BASE_PATH);
+$process = new Process(['git', 'describe', '--tags'], $basePath);
 $process->run();
 if ($process->isSuccessful()) {
     $version = trim($process->getOutput());

@@ -94,7 +94,7 @@ class Deploy extends ManipulationCommand
             ];
             $this->io->section(implode("\n", $lines));
 
-            $targetPakFilePath = $modsDeployDir . DS . $mod->id . DS . $mod->pakName . '.pak';
+            $targetPakFilePath = $modsDeployDir . DIRECTORY_SEPARATOR . $mod->id . DIRECTORY_SEPARATOR . $mod->pakName . '.pak';
             if (!file_exists($targetPakFilePath)) {
                 $failedCount++;
                 $this->io->error("Target pak file not found: $targetPakFilePath");
@@ -107,7 +107,7 @@ class Deploy extends ManipulationCommand
                 '-r',
                 '-ep1',
                 $targetPakFilePath,
-                $mod->pakDirPath . DS . '*',
+                $mod->pakDirPath . DIRECTORY_SEPARATOR . '*',
             ];
 
             $process = new Process(

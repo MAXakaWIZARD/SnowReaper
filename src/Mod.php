@@ -103,7 +103,7 @@ class Mod
     
     public static function fromDir(SplFileInfo $modDirInfo): self
     {
-        $modioJsonPath = $modDirInfo->getRealPath() . DS . 'modio.json';
+        $modioJsonPath = $modDirInfo->getRealPath() . DIRECTORY_SEPARATOR . 'modio.json';
         if (!file_exists($modioJsonPath)) {
             throw new Exception("File not found: $modioJsonPath");
         }
