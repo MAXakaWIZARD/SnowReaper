@@ -4,6 +4,20 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.8.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.7.0...v0.8.0) (2026-12-14)
+
+### Features
+
+* Add confirmation for already installed mods ([119d94](https://github.com/MAXakaWIZARD/SnowReaper/commit/119d94e93cc4bf9c50511249da17020282296259))
+* Add mods:list:diff command ([f5553e](https://github.com/MAXakaWIZARD/SnowReaper/commit/f5553e4ae18b92a53fd92dcc591d03bd6723623d))
+
+### Bug Fixes
+
+* Display short version of the mod in list commands ([e9402c](https://github.com/MAXakaWIZARD/SnowReaper/commit/e9402cb3d11ea704c42d3cc915eedb69a04abc59))
+
+
+---
+
 ## [0.7.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.6.1...v0.7.0) (2026-12-11)
 
 ### Features
