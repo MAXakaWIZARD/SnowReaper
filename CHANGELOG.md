@@ -4,6 +4,20 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.12.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.11.1...v0.12.0) (2026-12-14)
+
+### Features
+
+* Improve mod:info command ([e0a9a1](https://github.com/MAXakaWIZARD/SnowReaper/commit/e0a9a119d380fa882f46730d00b34b66c21a4612))
+
+### Bug Fixes
+
+* Add mod nameId and change importDirName logic ([409ad5](https://github.com/MAXakaWIZARD/SnowReaper/commit/409ad5fb7c01a613ff5b75b8f01c6c40fea8ca2e))
+* Fix search mod return value for empty result ([0efbc3](https://github.com/MAXakaWIZARD/SnowReaper/commit/0efbc3e8a66fb57470fb4da1510c35edd2ff7876))
+
+
+---
+
 ## [0.11.1](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.11.0...v0.11.1) (2026-12-14)
 
 ### Bug Fixes
