@@ -42,6 +42,8 @@ abstract class ManipulationCommand extends AbstractCommand
         foreach ($dirs as $dir) {
             return Mod::fromDir($dir);
         }
+        
+        return null;
     }
 
     protected function isMatching(Mod $mod, array $filters): bool
