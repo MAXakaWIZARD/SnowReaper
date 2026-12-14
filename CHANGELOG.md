@@ -4,6 +4,15 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.9.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.8.0...v0.9.0) (2026-12-14)
+
+### Features
+
+* Add --diffs-only flag to mods:list:diff command ([bf4a15](https://github.com/MAXakaWIZARD/SnowReaper/commit/bf4a15962c07393ebfa28f55bd96bfd2aaeaf884))
+
+
+---
+
 ## [0.8.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.7.0...v0.8.0) (2026-12-14)
 
 ### Features
