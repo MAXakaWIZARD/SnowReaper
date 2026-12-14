@@ -12,7 +12,7 @@ Snowrunner save manipulation and mods deployment tool
 * mod.io mods installation/removal
 
 ## Env
-* PHP 8.5 + ext-zip, ext-curl
+* PHP 8.5 + ext-zip, ext-json
 * Symfony 8.2
 * Windows 7+
 * WinRAR (for mods deployment)
