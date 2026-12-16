@@ -4,6 +4,15 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.12.1](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.12.0...v0.12.1) (2026-12-16)
+
+### Bug Fixes
+
+* Fix a bug in multiple mods registering ([a54b03](https://github.com/MAXakaWIZARD/SnowReaper/commit/a54b03a40655c1897e75da91ca1591460a4e2604))
+
+
+---
+
 ## [0.12.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.11.1...v0.12.0) (2026-12-14)
 
 ### Features
