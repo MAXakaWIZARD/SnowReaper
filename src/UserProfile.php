@@ -63,7 +63,7 @@ class UserProfile
     {
         if (!$this->isModRegistered($id)) {
             $list = $this->getModStateList();
-            $list[] = [
+            $list[] = (object) [
                 'modId' => $id,
                 'modState' => false,
             ];
