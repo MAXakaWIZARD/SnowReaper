@@ -61,7 +61,7 @@ class ListDiff extends ManipulationCommand
                 $installedMod->id,
             ];
             
-            $row[] = $contains ? '==' : '=>';
+            $row[] = $contains ? '==' : $this->fmt('=>', 'green');
             
             $row[] = $installedMod->title;
             $row[] = $contains ? '==' : '';
@@ -84,7 +84,7 @@ class ListDiff extends ManipulationCommand
             
             $row[] = $customMod->title;
             
-            $row[] = $contains ? '==' : '<=';
+            $row[] = $contains ? '==' : $this->fmt('<=', 'green');
             $row[] = $customMod->id;
             
             $rows[] = $row;
