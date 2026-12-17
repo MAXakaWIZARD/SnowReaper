@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
+use App\UserProfile;
 use Symfony\Component\Console\Helper\Table;
-use Symfony\Component\Console\Helper\TableStyle;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
@@ -17,25 +17,37 @@ class ListInstalled extends ManipulationCommand
     {
         parent::execute($input, $output);
         
+        $userProfile = new UserProfile($this->getEnvVar('SR_SAVES_DIR'));
+        
         $this->io->title('Installed mods list');
         
-        $table = new Table($output);
-
-        $idStyle = new TableStyle();
-        $idStyle->setPadType(STR_PAD_LEFT);
-        $table->setColumnStyle(0, $idStyle);
-        
-        $table->setHeaders(['ID', 'User', 'Pak', 'Title', 'Ver']);
-        
+        $rows = [];
         foreach ($this->getMods($this->getEnvVar('SR_MODS_DEPLOY_DIR')) as $mod) {
-            $table->addRow([
+            $row = [
                 $mod->id, 
                 $mod->username, 
                 $mod->pakName, 
                 $mod->title,
                 $mod->versionShort,
-            ]);
+                $userProfile->isModEnabled($mod->id) ? $this->fmt('yes', 'green') : $this->fmt('no', 'red'),
+            ];
+            
+            $rows[] = $row;
         }
+        
+        if (!count($rows)) {
+            $this->io->writeln('No installed mods found');
+            
+            return self::SUCCESS;
+        }
+        
+        $table = new Table($output);
+
+        $this->leftPad($table, 0);
+        $this->midPad($table, 5);
+        
+        $table->setHeaders(['ID', 'User', 'Pak', 'Title', 'Ver', 'Enabled']);
+        $table->setRows($rows);
         
         $table->render();
         

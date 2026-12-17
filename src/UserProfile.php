@@ -107,14 +107,26 @@ class UserProfile
     
     protected function isModRegistered(int $id): bool
     {
+        return (bool) $this->getModRecord($id);
+    }
+    
+    public function isModEnabled(int $id): bool
+    {
+        $rec = $this->getModRecord($id);
+        
+        return $rec ? $rec->modState : false;
+    }
+    
+    protected function getModRecord(int $id): ?object
+    {
         $list = $this->getModStateList();
         foreach ($list as $item) {
             if ($item->modId === $id) {
-                return true;
+                return $item;
             }
         }
         
-        return false;
+        return null;
     }
     
     protected function isModInDeps(int $id): bool
