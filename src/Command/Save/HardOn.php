@@ -6,6 +6,7 @@ namespace App\Command\Save;
 
 class HardOn extends WriteCommand
 {
+    protected string $name = 'save:hard:on';
     protected string $description = 'Enable hard mode';
     protected string $announcement = 'Enabling hard mode';
     

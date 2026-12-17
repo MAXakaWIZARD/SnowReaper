@@ -6,7 +6,6 @@ namespace App\Command\Save;
 
 use App\Command\AbstractCommand;
 use App\SaveFile;
-use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 
 abstract class ManipulationCommand extends AbstractCommand
@@ -16,6 +15,7 @@ abstract class ManipulationCommand extends AbstractCommand
     protected function configure(): void
     {
         parent::configure();
+        
         $this->addOption(
             name: 'slot',
             shortcut: 's',
@@ -25,9 +25,9 @@ abstract class ManipulationCommand extends AbstractCommand
         );
     }
     
-    protected function loadSaveFile(InputInterface $input): void
+    protected function loadSaveFile(): void
     {
-        $slot = (int) $input->getOption('slot');
+        $slot = (int) $this->input->getOption('slot');
         
         try {
             $this->saveFile = new SaveFile($this->getEnvVar('SR_SAVES_DIR'), $slot);

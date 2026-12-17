@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
+use App\Command\AbstractCommand;
+use App\Command\Helper\ModHelper;
 use App\UserProfile;
-use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Output\OutputInterface;
 
-class ListInstalled extends ManipulationCommand
+class ListInstalled extends AbstractCommand
 {
+    use ModHelper;
+    
+    protected string $name = 'mods:list:installed|mods:li';
     protected string $description = 'List installed mods';
     
     protected function configure(): void
@@ -30,12 +33,10 @@ class ListInstalled extends ManipulationCommand
         );
     }
     
-    public function execute(InputInterface $input, OutputInterface $output): int
+    protected function handle(): int
     {
-        parent::execute($input, $output);
-        
-        $enabledOnly = (bool) $input->getOption('enabled');
-        $disabledOnly = (bool) $input->getOption('disabled');
+        $enabledOnly = (bool) $this->input->getOption('enabled');
+        $disabledOnly = (bool) $this->input->getOption('disabled');
         
         $userProfile = new UserProfile($this->getEnvVar('SR_SAVES_DIR'));
         

@@ -1,14 +1,11 @@
 <?php
 
-declare(strict_types=1);
+namespace App\Command\Helper;
 
-namespace App\Command\Mods;
-
-use App\Command\AbstractCommand;
 use App\Mod;
 use Symfony\Component\Finder\Finder;
 
-abstract class ManipulationCommand extends AbstractCommand
+trait ModHelper
 {
     /** 
       @return Mod[] 
@@ -46,7 +43,7 @@ abstract class ManipulationCommand extends AbstractCommand
         return null;
     }
 
-    protected function isMatching(Mod $mod, array $filters): bool
+    protected function isModMatching(Mod $mod, array $filters): bool
     {
         if (empty($filters)) {
             return true;

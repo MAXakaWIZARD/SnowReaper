@@ -8,6 +8,7 @@ use Symfony\Component\Console\Input\InputOption;
 
 class AddMoney extends WriteCommand
 {
+    protected string $name = 'save:add-money';
     protected string $description = 'Add money';
     
     protected function configure(): void

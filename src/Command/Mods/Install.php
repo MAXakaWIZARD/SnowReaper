@@ -4,23 +4,27 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
+use App\Command\AbstractCommand;
+use App\Command\Helper\ModHelper;
 use App\Mod;
 use App\ModIo;
 use App\UserProfile;
 use RuntimeException;
 use Symfony\Component\Console\Helper\Helper;
 use Symfony\Component\Console\Input\InputArgument;
-use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-class Install extends ManipulationCommand
+class Install extends AbstractCommand
 {
+    use ModHelper;
+    
+    protected string $name = 'mods:install|mods:i';
     protected string $description = 'Install mod(s)';
+    
     protected string $installDir = '';
     protected ModIo $modio;
     protected UserProfile $userProfile;
@@ -42,13 +46,11 @@ class Install extends ManipulationCommand
         );
     }
     
-    public function execute(InputInterface $input, OutputInterface $output): int
+    protected function handle(): int
     {
-        parent::execute($input, $output);
+        $metaOnly = (bool) $this->input->getOption('meta-only');
         
-        $metaOnly = (bool) $input->getOption('meta-only');
-        
-        $idsRaw = strtolower($input->getArgument('ids'));
+        $idsRaw = strtolower($this->input->getArgument('ids'));
         $ids = array_map('intval', explode(',', $idsRaw));
         
         $this->installDir = $this->getEnvVar('SR_MODS_DEPLOY_DIR');

@@ -6,6 +6,7 @@ namespace App\Command\Save;
 
 class GarageAutoRefuelOn extends WriteCommand
 {
+    protected string $name = 'save:garage-auto-refuel:on';
     protected string $description = 'Enable auto refuel in garage';
     protected string $announcement = 'Enabling auto garage refueling';
     

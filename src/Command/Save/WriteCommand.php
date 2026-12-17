@@ -4,18 +4,13 @@ declare(strict_types=1);
 
 namespace App\Command\Save;
 
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
-
 abstract class WriteCommand extends ManipulationCommand
 {
     protected string $announcement = 'Doing some stuff';
     
-    public function execute(InputInterface $input, OutputInterface $output): int
+    protected function handle(): int
     {
-        parent::execute($input, $output);
-
-        $this->loadSaveFile($input);
+        $this->loadSaveFile();
         if (!$this->saveFile) {
             return self::FAILURE;
         }

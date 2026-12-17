@@ -6,14 +6,10 @@ namespace App\Command\Save;
 
 class HardOff extends WriteCommand
 {
+    protected string $name = 'save:hard:off';
+    protected string $description = 'Disable hard mode';
     protected string $announcement = 'Disabling hard mode';
     
-    protected function configure(): void
-    {
-        parent::configure();
-        $this->setDescription('Disable hard mode');
-    }
-
     protected function modifyData(): void
     {
         $this->saveFile->setHardMode(false);

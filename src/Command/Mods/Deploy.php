@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
+use App\Command\AbstractCommand;
+use App\Command\Helper\ModHelper;
 use App\Mod;
 use Symfony\Component\Console\Input\InputArgument;
-use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Process\Process;
 
-class Deploy extends ManipulationCommand
+class Deploy extends AbstractCommand
 {
+    use ModHelper;
+    
+    protected string $name = 'mods:deploy|mods:d';
     protected string $description = 'Deploy mods (from custom to installed)';
     
     private int $totalCount;
@@ -41,11 +44,9 @@ class Deploy extends ManipulationCommand
         );
     }
 
-    public function execute(InputInterface $input, OutputInterface $output): int
+    protected function handle(): int
     {
-        parent::execute($input, $output);
-
-        $this->dryRun = (bool)$input->getOption('dry-run');
+        $this->dryRun = (bool)$this->input->getOption('dry-run');
 
         if (!$this->isWindows() && !$this->dryRun) {
             return $this->failWithError('Deploy mods is supposed to be run under Windows');
@@ -76,7 +77,7 @@ class Deploy extends ManipulationCommand
         $this->updatedCount = 0;
         $this->failedCount = 0;
 
-        $filter = strtolower($input->getArgument('filter'));
+        $filter = strtolower($this->input->getArgument('filter'));
         $filters = array_map('trim', explode(',', $filter));
 
         $this->io->title(sprintf(
@@ -90,7 +91,7 @@ class Deploy extends ManipulationCommand
         foreach ($mods as $mod) {
             $this->totalCount++;
             
-            if ($this->isMatching($mod, $filters)) {
+            if ($this->isModMatching($mod, $filters)) {
                 $this->matchedCount++;
                 $this->deploy($mod);
             }
@@ -157,24 +158,5 @@ class Deploy extends ManipulationCommand
             $this->failedCount++;
             $this->io->error("Failed: {$process->getErrorOutput()}");
         }    
-    }
-
-    protected function isMatching(Mod $mod, array $filters): bool
-    {
-        if (empty($filters)) {
-            return true;
-        }
-
-        foreach ($filters as $filter) {
-            if (
-                str_contains(strtolower($mod->dirName), $filter)
-                || str_contains(strtolower($mod->title), $filter)
-                || str_contains(strtolower($mod->pakName), $filter)
-            ) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

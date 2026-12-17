@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
+use App\Command\AbstractCommand;
+use App\Command\Helper\ModHelper;
 use App\ModIo;
 use Symfony\Component\Console\Input\InputArgument;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
 
-class Info extends ManipulationCommand
+class Info extends AbstractCommand
 {
+    use ModHelper;
+    
+    protected string $name = 'mods:info';
     protected string $description = 'Display mod(s) info';
     
     protected function configure(): void
@@ -24,10 +27,8 @@ class Info extends ManipulationCommand
         );
     }
     
-    public function execute(InputInterface $input, OutputInterface $output): int
+    protected function handle(): int
     {
-        parent::execute($input, $output);
-        
         try {
             $modsDeployDir = $this->getEnvVar('SR_MODS_DEPLOY_DIR');
             $modsSourceDir = $this->getEnvVar('SR_MODS_SOURCE_DIR');
@@ -35,7 +36,7 @@ class Info extends ManipulationCommand
             return $this->failWithError($e->getMessage());
         }
         
-        $idsRaw = strtolower($input->getArgument('ids'));
+        $idsRaw = strtolower($this->input->getArgument('ids'));
         $ids = array_map('intval', explode(',', $idsRaw));
         
         $this->io->title('Mod info for: ' . $idsRaw);

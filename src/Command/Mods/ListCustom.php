@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
+use App\Command\AbstractCommand;
+use App\Command\Helper\ModHelper;
 
-class ListCustom extends ManipulationCommand
+class ListCustom extends AbstractCommand
 {
+    use ModHelper;
+    
+    protected string $name = 'mods:list:custom|mods:lc';
     protected string $description = 'List custom mods';
     
-    public function execute(InputInterface $input, OutputInterface $output): int
+    protected function handle(): int
     {
-        parent::execute($input, $output);
-        
         $this->io->title('Custom mods list');
         
         $table = $this->table();

@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
+use App\Command\AbstractCommand;
+use App\Command\Helper\ModHelper;
 use App\Mod;
-use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Output\OutputInterface;
 
-class ListDiff extends ManipulationCommand
+class ListDiff extends AbstractCommand
 {
+    use ModHelper;
+    
+    protected string $name = 'mods:list:diff|mods:ld';
     protected string $description = 'Compare installed and custom mods';
     
     protected function configure(): void
@@ -24,11 +27,9 @@ class ListDiff extends ManipulationCommand
         );
     }
     
-    public function execute(InputInterface $input, OutputInterface $output): int
+    protected function handle(): int
     {
-        parent::execute($input, $output);
-        
-        $diffsOnly = (bool) $input->getOption('diffs-only');
+        $diffsOnly = (bool) $this->input->getOption('diffs-only');
         
         $this->io->title(
             'Comparing installed and custom mods list'

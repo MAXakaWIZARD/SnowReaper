@@ -4,16 +4,20 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
+use App\Command\AbstractCommand;
+use App\Command\Helper\ModHelper;
 use App\UserProfile;
 use RuntimeException;
 use Symfony\Component\Console\Input\InputArgument;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Filesystem\Exception\IOExceptionInterface;
 
-class Remove extends ManipulationCommand
+class Remove extends AbstractCommand
 {
+    use ModHelper;
+    
+    protected string $name = 'mods:remove|mods:rm';
     protected string $description = 'Remove mod(s)';
+    
     protected string $installDir = '';
     protected UserProfile $userProfile;
     
@@ -28,11 +32,9 @@ class Remove extends ManipulationCommand
         );
     }
     
-    public function execute(InputInterface $input, OutputInterface $output): int
+    protected function handle(): int
     {
-        parent::execute($input, $output);
-        
-        $idsRaw = strtolower($input->getArgument('ids'));
+        $idsRaw = strtolower($this->input->getArgument('ids'));
         $ids = array_map('intval', explode(',', $idsRaw));
         
         $this->installDir = $this->getEnvVar('SR_MODS_DEPLOY_DIR');

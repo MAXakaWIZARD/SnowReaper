@@ -4,16 +4,19 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
+use App\Command\AbstractCommand;
+use App\Command\Helper\ModHelper;
 use App\Mod;
 use Symfony\Component\Console\Input\InputArgument;
-use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Filesystem\Exception\IOExceptionInterface;
 use Symfony\Component\Process\Process;
 
-class Import extends ManipulationCommand
+class Import extends AbstractCommand
 {
+    use ModHelper;
+    
+    protected string $name = 'mods:import|mods:im';
     protected string $description = 'Import mods (from installed to custom)';
     
     private int $totalCount;
@@ -43,11 +46,9 @@ class Import extends ManipulationCommand
         );
     }
 
-    public function execute(InputInterface $input, OutputInterface $output): int
+    protected function handle(): int
     {
-        parent::execute($input, $output);
-
-        $this->dryRun = (bool)$input->getOption('dry-run');
+        $this->dryRun = (bool) $this->input->getOption('dry-run');
 
         if (!$this->isWindows() && !$this->dryRun) {
             return $this->failWithError('Importing mods is supposed to be run under Windows');
@@ -79,7 +80,7 @@ class Import extends ManipulationCommand
         $this->failedCount = 0;
         $this->skippedCount = 0;
 
-        $filter = strtolower($input->getArgument('filter'));
+        $filter = strtolower($this->input->getArgument('filter'));
         $filters = array_map('trim', explode(',', $filter));
 
         $this->io->title(sprintf(
@@ -93,7 +94,7 @@ class Import extends ManipulationCommand
         foreach ($mods as $mod) {
             $this->totalCount++;
             
-            if ($this->isMatching($mod, $filters)) {
+            if ($this->isModMatching($mod, $filters)) {
                 $this->matchedCount++;
                 $this->import($mod);
             }

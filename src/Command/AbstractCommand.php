@@ -18,6 +18,7 @@ abstract class AbstractCommand extends Command
     use TableHelper;
     use FormatHelper;
     
+    protected string $name = '';
     protected string $description = '';
     
     protected SymfonyStyle $io;
@@ -30,23 +31,38 @@ abstract class AbstractCommand extends Command
     {
         parent::configure();
         
-        if ($this->description) {
-            $this->setDescription($this->description);
+        $aliases = array_filter(explode('|', $this->name));
+        $name = array_shift($aliases);
+        if (!$name) {
+            throw new \LogicException(sprintf('Command "%s" must define a non-empty $name property.', static::class));
         }
+
+        $this->setName($name);
+        if (count($aliases) > 0) {
+            $this->setAliases($aliases);
+        }
+
+        $this->setDescription($this->description);
     }
-
-    protected function execute(InputInterface $input, OutputInterface $output): int
+    
+    protected function initialize(InputInterface $input, OutputInterface $output): void
     {
+        parent::initialize($input, $output);
+    
         set_time_limit(0);
-
+    
         $this->input = $input;
         $this->output = $output;
         $this->io = new SymfonyStyle($input, $output);
-        
         $this->fs = new Filesystem();
-
-        return Command::SUCCESS;
     }
+    
+    final protected function execute(InputInterface $input, OutputInterface $output): int
+    {
+        return $this->handle();
+    }
+
+    abstract protected function handle(): int;
 
     protected function failWithError(string $message, int $returnCode = Command::FAILURE): int
     {
