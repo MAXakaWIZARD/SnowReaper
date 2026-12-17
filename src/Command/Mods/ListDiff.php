@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace App\Command\Mods;
 
 use App\Mod;
-use Symfony\Component\Console\Helper\Table;
-use Symfony\Component\Console\Helper\TableStyle;
-use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -94,12 +91,10 @@ class ListDiff extends ManipulationCommand
         }
         
         if (count($rows) > 0) {
-            $table = new Table($output);
+            $table = $this->table();
 
-            $centerStyle = new TableStyle();
-            $centerStyle->setPadType(STR_PAD_BOTH);
-            $table->setColumnStyle(1, $centerStyle);
-            $table->setColumnStyle(3, $centerStyle);
+            $this->midPad($table, 1);
+            $this->midPad($table, 3);
         
             $table->setHeaders(['ID', 'Installed', 'Title', 'Custom', 'ID']);
             $table->setRows($rows);

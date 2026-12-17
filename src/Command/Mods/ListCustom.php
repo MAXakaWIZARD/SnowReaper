@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Command\Mods;
 
-use Symfony\Component\Console\Helper\Table;
-use Symfony\Component\Console\Helper\TableStyle;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
@@ -19,11 +17,9 @@ class ListCustom extends ManipulationCommand
         
         $this->io->title('Custom mods list');
         
-        $table = new Table($output);
+        $table = $this->table();
 
-        $idStyle = new TableStyle();
-        $idStyle->setPadType(STR_PAD_LEFT);
-        $table->setColumnStyle(0, $idStyle);
+        $this->leftPad($table, 0);
         
         $table->setHeaders(['ID', 'User', 'Dir', 'Pak', 'Title', 'Ver']);
         

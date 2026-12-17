@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Command\Mods;
 
 use App\UserProfile;
-use Symfony\Component\Console\Helper\Table;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
@@ -29,7 +28,7 @@ class ListInstalled extends ManipulationCommand
                 $mod->pakName, 
                 $mod->title,
                 $mod->versionShort,
-                $userProfile->isModEnabled($mod->id) ? $this->fmt('yes', 'green') : $this->fmt('no', 'red'),
+                $this->fmtBool($userProfile->isModEnabled($mod->id)),
             ];
             
             $rows[] = $row;
@@ -41,7 +40,7 @@ class ListInstalled extends ManipulationCommand
             return self::SUCCESS;
         }
         
-        $table = new Table($output);
+        $table = $this->table();
 
         $this->leftPad($table, 0);
         $this->midPad($table, 5);
