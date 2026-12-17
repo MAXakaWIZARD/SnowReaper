@@ -74,8 +74,8 @@ class ListInstalled extends AbstractCommand
         
         $table = $this->table();
 
-        $this->leftPad($table, 0);
-        $this->midPad($table, 5);
+        $this->alignColRight($table, 0);
+        $this->alignColCenter($table, 5);
         
         $table->setHeaders(['ID', 'User', 'Pak', 'Title', 'Ver', 'Enabled']);
         $table->setRows($rows);

@@ -94,8 +94,8 @@ class ListDiff extends AbstractCommand
         if (count($rows) > 0) {
             $table = $this->table();
 
-            $this->midPad($table, 1);
-            $this->midPad($table, 3);
+            $this->alignColCenter($table, 1);
+            $this->alignColCenter($table, 3);
         
             $table->setHeaders(['ID', 'Installed', 'Title', 'Custom', 'ID']);
             $table->setRows($rows);

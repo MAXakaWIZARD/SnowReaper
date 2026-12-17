@@ -78,7 +78,7 @@ class Info extends AbstractCommand
         
         $table = $this->table();
 
-        $this->leftPad($table, 0);
+        $this->alignColRight($table, 0);
         
         $table->setHeaders(['ID', 'Title', 'User', 'Ver', 'Added', 'Updated', 'Installed', 'Custom dir', 'Pak']);
         $table->setRows($rows);

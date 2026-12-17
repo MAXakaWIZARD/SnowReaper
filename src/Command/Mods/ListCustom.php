@@ -20,7 +20,7 @@ class ListCustom extends AbstractCommand
         
         $table = $this->table();
 
-        $this->leftPad($table, 0);
+        $this->alignColRight($table, 0);
         
         $table->setHeaders(['ID', 'User', 'Dir', 'Pak', 'Title', 'Ver']);
         

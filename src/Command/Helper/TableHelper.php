@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Command\Helper;
 
 use Symfony\Component\Console\Helper\Table;
@@ -12,29 +14,33 @@ trait TableHelper
         return new Table($this->output);
     }
     
-    protected function leftPad(Table $table, int $colIdx): void
+    protected function alignColRight(Table $table, int $colIdx): void
     {
-        $style = clone $table->getColumnStyle($colIdx);
-        $style->setPadType(STR_PAD_LEFT);
-        $table->setColumnStyle($colIdx, $style);
+        $this->setColumnPadType($table, $colIdx, STR_PAD_LEFT);
     }
     
-    protected function midPad(Table $table, int $colIdx): void
+    protected function alignColCenter(Table $table, int $colIdx): void
     {
-        $style = clone $table->getColumnStyle($colIdx);
-        $style->setPadType(STR_PAD_BOTH);
-        $table->setColumnStyle($colIdx, $style);
+        $this->setColumnPadType($table, $colIdx, STR_PAD_BOTH);
     }
     
-    protected function rightPad(Table $table, int $colIdx): void
+    protected function alignColLeft(Table $table, int $colIdx): void
     {
-        $style = clone $table->getColumnStyle($colIdx);
-        $style->setPadType(STR_PAD_RIGHT);
-        $table->setColumnStyle($colIdx, $style);
+        $this->setColumnPadType($table, $colIdx, STR_PAD_RIGHT);
     }
     
     protected function addSeparator(Table $table): void
     {
         $table->addRow(new TableSeparator());
+    }
+
+    private function setColumnPadType(
+        Table $table,
+        int $colIdx,
+        int $padType,
+    ): void {
+        $style = clone $table->getColumnStyle($colIdx);
+        $style->setPadType($padType);
+        $table->setColumnStyle($colIdx, $style);
     }
 }
