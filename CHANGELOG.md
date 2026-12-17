@@ -4,6 +4,19 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.13.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.12.1...v0.13.0) (2026-12-17)
+
+### Features
+
+* Add coloring for arrows in diff command ([6f8ed0](https://github.com/MAXakaWIZARD/SnowReaper/commit/6f8ed0c806895e95adb31938b45b996afd253edb))
+* Add enabled and disabled filters to list installed command ([acb904](https://github.com/MAXakaWIZARD/SnowReaper/commit/acb9046efe21d85c0fc5c51183a0a7e9b79780a8))
+* Display mod state (enabled/disabled) in installed list ([50c6a2](https://github.com/MAXakaWIZARD/SnowReaper/commit/50c6a249aa0b7d70fb83b3215741cd53f1276615))
+* Improve console helpers ([1f1afa](https://github.com/MAXakaWIZARD/SnowReaper/commit/1f1afa75a62826241328dc1059b1a4fbd3c3d9d9))
+* Refactor commands structure ([f33a93](https://github.com/MAXakaWIZARD/SnowReaper/commit/f33a934b670c3b4735cae2d9d97a738e4ba35bb4))
+
+
+---
+
 ## [0.12.1](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.12.0...v0.12.1) (2026-12-16)
 
 ### Bug Fixes
