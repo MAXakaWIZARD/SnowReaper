@@ -4,6 +4,21 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [0.14.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.13.0...v0.14.0) (2026-12-29)
+
+### Features
+
+* Replace PHP_CodeSniffer with PhpStan + PHP_CS_Fixer ([105b34](https://github.com/MAXakaWIZARD/SnowReaper/commit/105b3461022fd1b5f879992db0336f70c5c60e28))
+
+### Bug Fixes
+
+* Add guard against save file read error ([a64c24](https://github.com/MAXakaWIZARD/SnowReaper/commit/a64c24679bc340ae291e3d6403013fdc33b362e0))
+* Add guard against user profile file read error ([1ddd5e](https://github.com/MAXakaWIZARD/SnowReaper/commit/1ddd5e0fdb23bec5afc9dd45319637f55b7c4153))
+* Fix issues found by phpstan ([31f811](https://github.com/MAXakaWIZARD/SnowReaper/commit/31f81180e64ca2f71e222cf82d05db1c605fa4a5))
+
+
+---
+
 ## [0.13.0](https://github.com/MAXakaWIZARD/SnowReaper/compare/v0.12.1...v0.13.0) (2026-12-17)
 
 ### Features
