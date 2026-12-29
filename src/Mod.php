@@ -57,12 +57,12 @@ class Mod
     public string $importDirName {
         get {
             return implode(
-                '_', 
+                '_',
                 [
                     $this->id, 
                     strtolower($this->username), 
                     strtolower(str_replace(['-'], '_', $this->nameId)),
-                ]
+                ],
             );
         }
     }
@@ -235,7 +235,7 @@ class Mod
     public function writeMeta(string $filePath): bool
     {
         $encoded = json_encode(
-            value: $this->meta, 
+            value: $this->meta,
             flags: JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT,
         );
         

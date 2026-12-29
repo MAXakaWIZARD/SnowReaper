@@ -46,7 +46,7 @@ class Deploy extends AbstractCommand
 
     protected function handle(): int
     {
-        $this->dryRun = (bool)$this->input->getOption('dry-run');
+        $this->dryRun = (bool) $this->input->getOption('dry-run');
 
         if (!$this->isWindows() && !$this->dryRun) {
             return $this->failWithError('Deploy mods is supposed to be run under Windows');
@@ -128,10 +128,10 @@ class Deploy extends AbstractCommand
         $cmd = [
             $this->winrarBin,
             'u',     // Command: Update files in the archive
-                     //          (adds new files and overwrites older ones, leaving untouched files inside)
+            //          (adds new files and overwrites older ones, leaving untouched files inside)
             '-r',    // Switch: Recurse subdirectories (includes all nested folders and files inside the source path)
             '-ep1',  // Switch: Exclude base directory from names
-                     //         (strips $mod->pakDirPath so its contents sit at the archive root)
+            //         (strips $mod->pakDirPath so its contents sit at the archive root)
             '-ibck', // Switch: Iconize / run WinRAR minimized in the system tray (background)
             '-y',    // Switch: Assume "Yes" on all interactive queries so the hidden process never hangs
             $targetPakFilePath,
@@ -140,7 +140,7 @@ class Deploy extends AbstractCommand
 
         $process = new Process(
             command: $cmd,
-            timeout: 5 * 60
+            timeout: 5 * 60,
         );
 
         if ($this->io->isVerbose()) {

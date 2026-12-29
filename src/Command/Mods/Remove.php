@@ -74,7 +74,7 @@ class Remove extends AbstractCommand
                     $this->fs->remove($modInstallDir);
                 } catch (IOExceptionInterface $e) {
                     throw new RuntimeException(
-                        "Failed to delete the directory {$modInstallDir} Error: {$e->getMessage()}"
+                        "Failed to delete the directory {$modInstallDir} Error: {$e->getMessage()}",
                     );
                 }    
             }

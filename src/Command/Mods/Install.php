@@ -65,7 +65,7 @@ class Install extends AbstractCommand
         
         $token = $this->getEnvVar('SR_MODIO_TOKEN');
         $this->modio = new Modio(
-            $token, 
+            $token,
             installDir: $this->installDir,
             loggingEnabled: $this->output->isDebug(),
         );
@@ -166,11 +166,11 @@ class Install extends AbstractCommand
         $started = false;
         
         $options['on_progress'] = static function (
-            int $dlNow, 
-            int $dlSize, 
-            array $info
+            int $dlNow,
+            int $dlSize,
+            array $info,
         ) use (
-            $progressBar, 
+            $progressBar,
             &$started
         ): void {
             // Ignore pre-transfer DNS/connection ticks where nothing has downloaded yet
@@ -196,7 +196,7 @@ class Install extends AbstractCommand
     
         if ($response->getStatusCode() !== Response::HTTP_OK) {
             throw new \RuntimeException(
-                sprintf('Failed to download file: %s Status: %d', $mod->downloadUrl, $response->getStatusCode())
+                sprintf('Failed to download file: %s Status: %d', $mod->downloadUrl, $response->getStatusCode()),
             );
         }
         

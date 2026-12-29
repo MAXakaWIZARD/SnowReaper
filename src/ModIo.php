@@ -21,7 +21,7 @@ class ModIo
     public function __construct(
         string $token,
         string $installDir = '',
-        bool $loggingEnabled = false
+        bool $loggingEnabled = false,
     ) {
         $this->token = $token;
         $this->installDir = $installDir;
@@ -59,7 +59,7 @@ class ModIo
 
         if ($response->getStatusCode() !== Response::HTTP_OK) {
             throw new \Exception(
-                'Failed to fetch mod info: ' . $response->getStatusCode() . ' ' . $response->getContent()
+                'Failed to fetch mod info: ' . $response->getStatusCode() . ' ' . $response->getContent(),
             );
         }
         

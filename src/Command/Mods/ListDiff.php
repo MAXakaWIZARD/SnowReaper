@@ -33,7 +33,7 @@ class ListDiff extends AbstractCommand
         
         $this->io->title(
             'Comparing installed and custom mods list'
-            . ($diffsOnly ? ' (differences only)' : '')
+            . ($diffsOnly ? ' (differences only)' : ''),
         );
         
         $installedDir = realpath($this->getEnvVar('SR_MODS_DEPLOY_DIR'));

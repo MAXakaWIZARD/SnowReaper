@@ -43,9 +43,9 @@ ASCII;
     public function getLongVersion(): string
     {
         return sprintf(
-            '<options=bold>%s</> <info>%s</>', 
-            $this->getName(), 
-            $this->getVersion()
+            '<options=bold>%s</> <info>%s</>',
+            $this->getName(),
+            $this->getVersion(),
         );
     }
     

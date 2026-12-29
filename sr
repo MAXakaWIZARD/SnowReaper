@@ -1,7 +1,7 @@
 #!/usr/bin/env php
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 use App\Command\Mods\Deploy;
 use App\Command\Mods\Import;
@@ -31,30 +31,30 @@ ini_set("log_errors", '1');
 
 require_once __DIR__ . '/vendor/autoload.php';
 
-(new Dotenv)->bootEnv(__DIR__ . '/.env');
+(new Dotenv())->bootEnv(__DIR__ . '/.env');
 
-$app = new Console;
+$app = new Console();
 
 $app->addCommands([
-    new AddMoney,
-    new SaveInfo,
-    new HardOn,
-    new HardOff,
-    new GarageAutoRefuelOn,
-    new GarageAutoRefuelOff,
-    new GarageAutoRepairOn,
-    new GarageAutoRepairOff,
-    new GasStationsRefuelOn,
-    new GasStationsRefuelFree,
-    new GasStationsRefuelOff,
-    new Deploy,
-    new ListCustom,
-    new ListInstalled,
-    new ListDiff,
-    new Import,
-    new ModsInfo,
-    new Install,
-    new Remove,
+    new AddMoney(),
+    new SaveInfo(),
+    new HardOn(),
+    new HardOff(),
+    new GarageAutoRefuelOn(),
+    new GarageAutoRefuelOff(),
+    new GarageAutoRepairOn(),
+    new GarageAutoRepairOff(),
+    new GasStationsRefuelOn(),
+    new GasStationsRefuelFree(),
+    new GasStationsRefuelOff(),
+    new Deploy(),
+    new ListCustom(),
+    new ListInstalled(),
+    new ListDiff(),
+    new Import(),
+    new ModsInfo(),
+    new Install(),
+    new Remove(),
 ]);
 
 $app->run();

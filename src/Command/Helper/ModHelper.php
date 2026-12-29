@@ -9,8 +9,8 @@ use Symfony\Component\Finder\Finder;
 
 trait ModHelper
 {
-    /** 
-      @return Mod[] 
+    /**
+      @return Mod[]
      */
     protected function getMods(string $sourceDir): array
     {

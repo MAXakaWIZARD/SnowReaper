@@ -180,7 +180,7 @@ class Import extends AbstractCommand
         ];
         $process = new Process(
             command: $cmd,
-            timeout: 5 * 60
+            timeout: 5 * 60,
         );
 
         if ($this->io->isVerbose()) {
@@ -225,8 +225,8 @@ class Import extends AbstractCommand
             
             if ($this->io->isVerbose()) {
                 $this->io->outlineBlock(
-                    implode(PHP_EOL, [$fileSourcePath, '=>', $fileDestPath]), 
-                    'About to copy'
+                    implode(PHP_EOL, [$fileSourcePath, '=>', $fileDestPath]),
+                    'About to copy',
                 );
             }
             

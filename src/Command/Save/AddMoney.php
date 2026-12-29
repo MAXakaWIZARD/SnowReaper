@@ -20,7 +20,7 @@ class AddMoney extends WriteCommand
             'a',
             InputOption::VALUE_REQUIRED,
             'amount',
-            100000
+            100000,
         );
     }
     
@@ -30,7 +30,7 @@ class AddMoney extends WriteCommand
         
         $this->announcement = sprintf(
             'Adding %s money',
-            number_format(num: $amount, thousands_separator: ' ')
+            number_format(num: $amount, thousands_separator: ' '),
         );
     }
     

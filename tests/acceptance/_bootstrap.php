@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 register_shutdown_function(function () {
     // Runs after all tests in the suite finish
     
