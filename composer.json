@@ -16,7 +16,7 @@
             "php": "8.5.2"
         },
         "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true
+            "phpstan/extension-installer": true
         }
     },
     "require": {
@@ -36,19 +36,23 @@
         "codeception/codeception": "^5.3",
         "codeception/module-asserts": "^3.3",
         "codeception/module-cli": "^2.0",
-        "phpcompatibility/php-compatibility": "~10@dev",
-        "squizlabs/php_codesniffer": "~4"
+        "friendsofphp/php-cs-fixer": "~3.95",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.4"
     },
     "scripts": {
         "changelog": "conventional-changelog --no-empty-releases",
         "changelog-rewrite": "conventional-changelog --history",
         "release": "conventional-changelog --commit --no-empty-releases",
         "codecept": "codecept run",
-        "phpcs": "phpcs",
-        "phpcbf": "phpcbf",
+        "phpstan": "phpstan analyze --no-progress --ansi",
+        "phpcsf-check": "php-cs-fixer check -v --show-progress=dots --ansi --config=.php-cs-fixer.dist.php",
+        "phpcsf-check-diff": "php-cs-fixer check --diff -v --show-progress=dots --ansi --config=.php-cs-fixer.dist.php",
+        "phpcsf-fix": "php-cs-fixer fix --show-progress=dots --ansi --config=.php-cs-fixer.dist.php",
         "tests": [
-            "@phpcs",
-            "@codecept"
+            "@codecept",
+            "@phpcsf-check",
+            "@phpstan"
         ]
     }
 }
