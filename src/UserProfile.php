@@ -38,10 +38,15 @@ class UserProfile
         if (!file_exists($this->filePath)) {
             throw new InvalidArgumentException('File not found: ' . $this->filePath);
         }
+
+        $content = @file_get_contents($this->filePath);
+        if ($content === false) {
+            throw new RuntimeException('Failed to read user profile file: ' . $this->filePath);
+        }
         
         try {
             $this->rawData = json_decode(
-                json: trim(file_get_contents($this->filePath)),
+                json: trim($content),
                 flags: JSON_THROW_ON_ERROR,
             );
         } catch (Exception $e) {
