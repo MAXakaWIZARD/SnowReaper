@@ -7,6 +7,4 @@ parameters:
         - tests/
     reportUnmatchedIgnoredErrors: false
     ignoreErrors:
-        - identifier: missingType.iterableValue
-        - identifier: missingType.generics
 

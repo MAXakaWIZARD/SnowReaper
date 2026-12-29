@@ -6,8 +6,8 @@ namespace App;
 
 use Exception;
 use JsonException;
-use SplFileInfo;
 use Symfony\Component\Finder\Finder;
+use Symfony\Component\Finder\SplFileInfo;
 
 class Mod
 {

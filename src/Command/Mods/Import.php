@@ -54,25 +54,24 @@ class Import extends AbstractCommand
             return $this->failWithError('Importing mods is supposed to be run under Windows');
         }
 
-        try {
-            $this->winrarBin = $this->getEnvVar('SR_WINRAR_BIN');
-            $this->modsDeployDir = realpath($this->getEnvVar('SR_MODS_DEPLOY_DIR'));
-            $this->modsSourceDir = realpath($this->getEnvVar('SR_MODS_SOURCE_DIR'));
-        } catch (\Exception $e) {
-            return $this->failWithError($e->getMessage());
-        }
-
+        $this->winrarBin = $this->getEnvVar('SR_WINRAR_BIN');
         if (!is_file($this->winrarBin)) {
             return $this->failWithError("WinRAR binary not found: {$this->winrarBin}");
         }
 
-        if ($this->modsDeployDir === false || !is_dir($this->modsDeployDir)) {
-            return $this->failWithError("Mods deploy directory not found: $this->modsDeployDir");
+        $modsDeployDirRaw = $this->getEnvVar('SR_MODS_DEPLOY_DIR');
+        $modsDeployDir = realpath($modsDeployDirRaw);
+        if ($modsDeployDir === false || !is_dir($modsDeployDir)) {
+            return $this->failWithError("Mods deploy directory not found: $modsDeployDirRaw");
         }
-        
-        if ($this->modsSourceDir === false || !is_dir($this->modsSourceDir)) {
-            return $this->failWithError("Mods source directory not found: $this->modsSourceDir");
+        $this->modsDeployDir = $modsDeployDir;
+
+        $modsSourceDirRaw = $this->getEnvVar('SR_MODS_SOURCE_DIR');
+        $modsSourceDir = realpath($modsSourceDirRaw);
+        if ($modsSourceDir === false || !is_dir($modsSourceDir)) {
+            return $this->failWithError("Mods source directory not found: $modsSourceDirRaw");
         }
+        $this->modsSourceDir = $modsSourceDir;
 
         $this->totalCount = 0;
         $this->matchedCount = 0;

@@ -35,7 +35,7 @@ class ModIo
         }
         
         $this->client = HttpClient::create([
-            'base_uri' => 'https://g-' . static::GAME_ID . '.modapi.io',
+            'base_uri' => 'https://g-' . self::GAME_ID . '.modapi.io',
             'verify_peer' => false,
             'verify_host' => false,
             'timeout' => 10,
@@ -54,7 +54,7 @@ class ModIo
         
         $response = $this->client->request(
             'GET',
-            '/v1/games/' . static::GAME_ID . "/mods/{$id}",
+            '/v1/games/' . self::GAME_ID . "/mods/{$id}",
         );
 
         if ($response->getStatusCode() !== Response::HTTP_OK) {

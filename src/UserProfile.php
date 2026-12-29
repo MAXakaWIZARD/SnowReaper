@@ -136,6 +136,9 @@ class UserProfile
         return new ReflectionObject($deps)->hasProperty((string) $id);
     }
 
+    /**
+     * @param object[] $list
+     */
     protected function setModStateList(array $list): void
     {
         $data = $this->getData();
@@ -143,7 +146,10 @@ class UserProfile
         
         $this->setData($data);
     }
-    
+
+    /**
+     * @return object[]
+     */
     public function getModStateList(): array
     {
         return $this->getData()->modStateList;

@@ -105,7 +105,10 @@ class ListDiff extends AbstractCommand
         
         return self::SUCCESS;
     }
-    
+
+    /**
+     * @param Mod[] $list
+     */
     private function listContains(array $list, Mod $mod): bool
     {
         foreach ($list as $item) {

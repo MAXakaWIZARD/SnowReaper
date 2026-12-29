@@ -45,6 +45,9 @@ trait ModHelper
         return null;
     }
 
+    /**
+     * @param string[] $filters
+     */
     protected function isModMatching(Mod $mod, array $filters): bool
     {
         if (empty($filters)) {
